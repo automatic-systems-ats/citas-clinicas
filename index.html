@@ -30,12 +30,13 @@ h1,h2,h3,p{margin:0}
 .seg{display:flex;background:rgb(0 0 0/.2);border-radius:8px;padding:3px}
 #barra .seg button{min-height:40px}
 #barra .seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.punto{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--new);margin-left:7px}
+.punto{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--new);position:absolute;top:5px;right:4px}.seg button{position:relative}#barra [data-a=reiniciar] svg{display:none}
 #escena{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:28px;padding:4px 28px 24px}
 .grabar #barra{display:none}.grabar #escena{padding-top:24px}
 /* Celular */
-#tel{flex:none;width:392px;height:min(844px,100%);position:relative;overflow:hidden;border:9px solid #0c0f1c;border-radius:50px;background:#efe9e1;box-shadow:0 24px 50px -20px rgb(0 0 0/.55);isolation:isolate}
+#tel,#med{flex:none;width:392px;height:min(844px,100%);position:relative;overflow:hidden;border:9px solid #0c0f1c;border-radius:50px;background:#efe9e1;box-shadow:0 24px 50px -20px rgb(0 0 0/.55);isolation:isolate}
 body[data-v=panel] #escena{padding:0}body[data-v=panel] #panel{max-width:none;border-radius:0;box-shadow:none}
+body[data-v=doc] #panel,body:not([data-v=doc]) #med{display:none}
 body[data-v=panel] #tel,body[data-v=cel] #panel{display:none}
 #wa{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform .45s var(--out)}
 .abierta #wa{transform:scale(.95)}
@@ -257,9 +258,28 @@ label small{font-weight:400;color:var(--ink2);font-size:14px}
 @media(max-width:899px){
  #barra{padding:6px 8px;gap:4px}#barra b,#bJuntos,#bGrabar i{display:none}#barra .seg{margin-right:auto}#barra button{padding:0 11px;font-size:14px}
  #escena,.grabar #escena{padding:0}
- #tel{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}#panel{border-radius:0;box-shadow:none}
+ #tel,#med{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}body[data-v=doc] #tel{display:none}
+ #barra [data-a=reiniciar] span{display:none}#barra [data-a=reiniciar] svg{display:block}#panel{border-radius:0;box-shadow:none}
  #wa header,#web header{padding-top:11px}
 }
+/* Celular del doctor */
+#med{background:#fff;display:flex;flex-direction:column}
+#md{flex:1;min-height:0;display:flex;flex-direction:column}
+#md header{flex:none;display:flex;align-items:center;gap:12px;padding:20px 18px 12px}#md header .cara{width:48px;height:48px}#md header>div{flex:1}
+#md header select{appearance:none;border:0;background:none url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23515a7a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.500l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 2px center;padding:3px 22px 3px 0;margin:-3px 0;font-weight:600;font-size:18px;max-width:100%;text-overflow:ellipsis;cursor:pointer}
+#md header small{display:block;color:var(--ink2);font-size:14.5px}#md header small::first-letter{text-transform:uppercase}
+#mlista{flex:1;overflow-y:auto;padding-bottom:18px;scrollbar-width:none}
+.turno{background:var(--c);color:#fff;padding:20px 18px 18px}.turno span{font-size:15px}.turno h1{font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.01em;margin:4px 0 6px}.turno p{font-size:16px}.turno q{display:block;margin-top:12px;padding-top:12px;border-top:1px solid rgb(255 255 255/.3);font-size:15.5px;quotes:"«" "»"}
+.turno button{display:block;width:100%;min-height:54px;border-radius:8px;background:#fff;color:var(--c);font-weight:600;font-size:17px;margin-top:18px}.turno button:active{background:var(--cs)}.turno button.claro{background:none;color:#fff;border:1.5px solid rgb(255 255 255/.6)}.turno button.claro:active{background:rgb(255 255 255/.15)}
+.tarde{display:flex;align-items:center;gap:12px;background:var(--esps);color:#5c3900;padding:10px 18px;font-size:14.5px;line-height:1.35}.tarde p{flex:1}.tarde b{display:block;font-weight:600;font-size:16px}.tarde button{flex:none;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#mlista h2{font-size:15px;font-weight:600;margin:20px 18px 6px}
+.paso1{display:flex;align-items:baseline;gap:12px;margin:0 18px;padding:11px 0;border-top:1px solid var(--line);line-height:1.3}.paso1 time{flex:none;width:82px;font-variant-numeric:tabular-nums;font-size:15px}.paso1 time s{display:block;color:var(--ink2);font-size:13px}.paso1 div{flex:1}.paso1 b{display:block;font-weight:600}.paso1 small{font-size:14px;color:var(--ink2)}.paso1 em{flex:none;font-style:normal;font-size:14px;color:var(--ink2)}.paso1 em.si{color:var(--c);font-weight:600}.paso1.ya b,.paso1.ya time{color:var(--ink2);font-weight:400}
+#md footer{flex:none;padding:12px 18px 20px;border-top:1px solid var(--line)}#md footer .sec{width:100%;min-height:52px;border-color:#a9b1cb;font-size:17px}
+#hoja{position:absolute;inset:0;background:rgb(12 15 28/.5);display:flex;flex-direction:column;justify-content:flex-end}#hoja>div{background:#fff;border-radius:16px 16px 0 0;padding:22px 18px 20px;max-height:100%;overflow-y:auto}#hoja.entra>div{animation:hoja .38s var(--out) both}
+#hoja h2{font-size:23px;line-height:1.15}#hoja h3{font-size:15px;font-weight:600;margin:18px 0 8px}#hoja .horas{grid-template-columns:repeat(4,1fr);margin-top:14px}#hoja .horas button{min-height:58px;font-size:20px;font-weight:600;line-height:1.1}#hoja .horas small{display:block;font-size:13px;font-weight:400}
+.aquien{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aquien button{min-height:54px;border:1.5px solid var(--line);border-radius:8px;font-weight:600;line-height:1.2;font-size:15px}.aquien small{display:block;font-weight:400;font-size:13.5px}
+.mas{font-style:normal;font-weight:600;color:var(--esp);white-space:nowrap}
+@keyframes hoja{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -268,13 +288,15 @@ label small{font-weight:400;color:var(--ink2);font-size:14px}
  <b>Demostración con datos de ejemplo</b>
  <div class="seg" role="group" aria-label="Qué mostrar">
   <button id="bJuntos" data-a="vista" data-x="juntos">Ver juntos</button>
-  <button data-a="vista" data-x="cel">Paciente</button>
+  <button data-a="vista" data-x="cel">Paciente<span class="punto" id="punto2" hidden></span></button>
   <button data-a="vista" data-x="panel">Clínica<span class="punto" id="punto" hidden></span></button>
+  <button data-a="vista" data-x="doc">Doctor</button>
  </div>
- <button data-a="reiniciar">Reiniciar</button>
+ <button data-a="reiniciar" aria-label="Reiniciar"><span>Reiniciar</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900L4 8.500M4 4v4.500h4.500"/></svg></button>
  <button data-a="grabar" id="bGrabar">Grabar</button>
 </div>
 <main id="escena">
+ <section id="med" aria-label="Celular del doctor"><div id="md"></div><div id="hoja" hidden></div></section>
  <section id="tel" aria-label="Celular del paciente">
   <div id="wa">
    <header><span class="logo" data-logo></span><button data-a="salirGrabar"><b data-nombre></b><small id="linea">en línea</small></button></header>
@@ -355,7 +377,7 @@ const LLAVE = 'citas-clinica-demo-2';
 const nuevo = () => ({ tipo: 'general', nombre: '', color: 'azul', serv: {}, doc: {}, citas: [], cambios: {}, regla: { limite: 2, desde: 2, monto: 20 }, bloq: [], espera: [], fuera: [], dni: {} });
 let S = nuevo();
 const leer = () => { try { let x = JSON.parse(localStorage.getItem(LLAVE)); if (!x) { const v = JSON.parse(localStorage.getItem('citas-clinica-demo-1')); if (v) x = { tipo: v.tipo, nombre: v.nombre, color: v.color, serv: v.serv }; } if (x && TIPOS[x.tipo]) S = { ...nuevo(), ...x }; } catch { /* sin guardado */ } };
-const guardar = () => { try { localStorage.setItem(LLAVE, JSON.stringify(S)); } catch { /* sin guardado */ } };
+const guardar = () => { refrescaDoc(); try { localStorage.setItem(LLAVE, JSON.stringify(S)); } catch { /* sin guardado */ } };
 leer();
 const T = () => TIPOS[S.tipo];
 const nombre = () => S.nombre.trim() || T().nombre;
@@ -420,6 +442,7 @@ function cancela(id, porClinica) {
 const listaEspera = () => [...T().serv.flatMap((s, i) => [0, 1].map((k) => { const h = num(s.id + k + 'espera'); return { id: `w${s.id}${k}`, s: s.id, d: '', n: GENTE[h % 24].split(' ')[0] + ' ' + GENTE[(h >>> 6) % 23].split(' ')[1], tel: `555 ${h % 900 + 100} ${(h >>> 9) % 900 + 100}` }; })), ...S.espera.filter((p) => p.t === S.tipo)].filter((p) => !S.fuera.includes(p.id));
 const quienQuiere = (c) => libres(c.f, c.s, c.d)[c.m] ? listaEspera().filter((p) => p.s === c.s && (!p.d || p.d === c.d)).sort((a, b) => (b.tel === TEL) - (a.tel === TEL)) : [];
 function editar(id, x) {
+  if (x.m != null) x = { tar: 0, at: null, ...x }; /* al cambiar de hora se olvida el retraso y la llegada */
   const c = S.citas.find((y) => y.id === id);
   if (c) Object.assign(c, x);
   else { const o = buscar(id), { orig, ...limpio } = o; S.cambios[id] = { ...S.cambios[id], orig: orig || limpio, ...x }; }
@@ -487,7 +510,7 @@ function burbuja(txt, { yo, antes = '', bot = [], pie = '' } = {}) {
   const m = document.createElement('div'); m.className = 'msj' + (yo ? ' yo' : '');
   m.innerHTML = `${antes}<p>${yo ? esc(txt) : negrita(txt)}<time>${new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false })}</time></p>` + (pie || bot.some((b) => b.i) ? `<p class="pie">${esc(pie || 'Enlace personal, vence en 30 minutos')}</p>` : '') + bot.map((b, i) => `<button data-b="${i}">${b.i || ''}${esc(b.t)}</button>`).join('');
   bot.forEach((b, i) => { m.querySelector(`[data-b="${i}"]`).onclick = () => { if (!b.queda) m.querySelectorAll('button').forEach((x) => (x.disabled = true)); b.f(); }; });
-  $('chat').append(m); abajoChat(); return m;
+  $('chat').append(m); abajoChat(); if (!telVisto()) $('punto2').hidden = false; return m;
 }
 const sello = (t) => { const d = document.createElement('div'); d.className = 'fecha'; d.textContent = t; $('chat').append(d); abajoChat(); };
 async function responde(txt, op, ms = 1100) {
@@ -598,7 +621,7 @@ async function teclea(t) {
 }
 $('pie').onsubmit = (e) => { e.preventDefault(); if (tecleando) return; const t = $('campo').value; $('campo').value = ''; recibe(t); };
 function iniciarChat() {
-  vuelta++; chat = { saludo: false, dijo: '', id: null }; $('chat').innerHTML = ''; $('linea').textContent = 'en línea'; cerrarWeb(); sello('Hoy');
+  vuelta++; D = {}; $('punto2').hidden = true; chat = { saludo: false, dijo: '', id: null }; $('chat').innerHTML = ''; $('linea').textContent = 'en línea'; cerrarWeb(); sello('Hoy');
   $('ejemplos').innerHTML = T().ej.map((t) => `<button data-a="ejemplo">${esc(t)}</button>`).join(''); $('ejemplos').scrollLeft = 0;
 }
 
@@ -698,14 +721,17 @@ const amplio = () => $('panel').clientWidth >= 720;
 const primerDia = () => { const a = abiertos(2); return a[0] === hoy() && ahora() > 1080 ? a[1] : a[0]; };
 G.f = primerDia();
 let tAviso;
+const panelVisto = () => ['juntos', 'panel'].includes(document.body.dataset.v);
+const telVisto = () => document.body.dataset.v !== 'panel' && !(document.body.dataset.v === 'doc' && chica());
 function aviso(t, x, urge) {
   $('toast').hidden = true; void $('toast').offsetWidth; $('toast').className = urge ? 'urge' : ''; $('toast').innerHTML = `<b>${esc(t)}</b>${esc(unPunto(x))}`; $('toast').hidden = false;
-  if (document.body.dataset.v === 'cel') $('punto').hidden = false;
+  if (!panelVisto()) $('punto').hidden = false;
   clearTimeout(tAviso); tAviso = setTimeout(() => ($('toast').hidden = true), urge ? 12000 : 5200);
 }
 /* El resaltado dura unos segundos desde que el panel está a la vista. */
-function olvida() { const id = G.nueva; if (id && document.body.dataset.v !== 'cel') setTimeout(() => { if (G.nueva === id) G.nueva = null; }, 4600); }
+function olvida() { const id = G.nueva; if (id && panelVisto()) setTimeout(() => { if (G.nueva === id) G.nueva = null; }, 4600); }
 function verCita(c) {
+  if (c.tel === TEL) D = { d: c.d, f: c.f };
   const ancho = amplio();
   Object.assign(G, { doc: ancho ? null : c.d, tab: 'agenda', f: c.f, filtro: '', sel: ancho ? c.id : null, modo: 'ver', nueva: c.id }); pintaPanel();
   document.querySelector('.cita.nueva')?.scrollIntoView({ block: 'center', inline: 'center' });
@@ -726,13 +752,15 @@ const yDe = (m) => (m <= 780 ? (m - 480) * ALTO : 300 * ALTO + PAUSA + (Math.max
 function columna(f, d, amplia) {
   const vivas = todas(f).filter((c) => c.d === d && c.e !== 'cancelada'), paso = Math.min(...T().serv.filter((s) => s.d.includes(d)).map((s) => s.dur)), si = atiende(d, f);
   const huecos = si ? marcas(f, paso).filter((m) => (f > hoy() || (f === hoy() && m > ahora())) && !vivas.some((c) => c.m < m + paso && m < c.m + serv(c.s).dur)) : [];
-  const html = vivas.map((c) => `<button class="cita ${c.e}${ojo(c) ? ' ojo' : ''}${c.id === G.nueva ? ' nueva' : ''}" data-a="gSel" data-x="${c.id}" aria-pressed="${c.id === G.sel}" aria-label="${esc(`${h12(c.m)}, ${c.n}, ${serv(c.s).n}, ${estado(c)}`)}" style="top:${yDe(c.m)}px;height:${serv(c.s).dur * ALTO - 3}px"><b>${amplia ? h12(c.m) + '&ensp;' : ''}${esc(c.n)}</b>${serv(c.s).dur >= 30 ? `<small>${amplia ? estado(c) + (c.wa ? ', por WhatsApp' : '') : h12(c.m)}</small>` : ''}</button>`).join('')
+  const html = vivas.map((c) => `<button class="cita ${c.e}${ojo(c) ? ' ojo' : ''}${c.id === G.nueva ? ' nueva' : ''}" data-a="gSel" data-x="${c.id}" aria-pressed="${c.id === G.sel}" aria-label="${esc(`${h12(c.m)}, ${c.n}, ${serv(c.s).n}, ${estado(c)}`)}" style="top:${yDe(c.m)}px;height:${serv(c.s).dur * ALTO - 3}px"><b>${amplia ? h12(c.m) + '&ensp;' : ''}${esc(c.n)}${c.tar && espera1(c) && serv(c.s).dur < 30 ? ` <i class="mas">+${c.tar} min</i>` : ''}</b>${serv(c.s).dur >= 30 ? `<small>${amplia ? estado(c) + (c.wa ? ', por WhatsApp' : '') : h12(c.m)}${c.tar && espera1(c) ? ` <i class="mas">+${c.tar} min</i>` : ''}</small>` : ''}</button>`).join('')
     + huecos.map((m) => `<button class="libre${amplia ? ' ver' : ''}" data-a="gLibre" data-x="${f}|${d}|${m}" aria-label="Libre, ${h12(m)}, ${esc(doc(d).n)}" style="top:${yDe(m)}px;height:${paso * ALTO - 3}px">${amplia ? h12(m) + '&ensp;Libre' : '+'}</button>`).join('')
     + (!si ? `<i class="no" style="top:0;bottom:0"></i>${bloqueado(d, f) ? '<i class="bl">Día bloqueado</i>' : ''}` : dia(f).getDay() === 6 ? `<i class="no" style="top:${300 * ALTO}px;bottom:0"></i>` : `<i class="no" style="top:${300 * ALTO}px;height:${PAUSA}px"></i>`)
     + (f === hoy() && ahora() >= 480 && ahora() < 1140 ? `<i class="ahora" style="top:${yDe(ahora())}px"></i>` : '');
   return { html, citas: vivas.length, huecos: huecos.length };
 }
-const estado = (c) => (c.sin && c.e === 'pendiente' ? 'No responde' : ESTADO[c.e]);
+const estado = (c) => (c.sin && c.e === 'pendiente' ? 'No responde' : c.e === 'llego' && c.at ? { sala: 'En sala', dentro: 'En consulta', listo: 'Se atendió' }[c.at] : ESTADO[c.e]);
+const espera1 = (c) => viva(c) || (c.e === 'llego' && c.at === 'sala');
+const retraso = (d, f) => Math.max(0, ...todas(f).filter((c) => c.d === d && c.tar && espera1(c)).map((c) => c.tar));
 const ojo = (c) => (c.sin && c.e === 'pendiente') || c.e === 'avisado' || (c.ad?.e === 'revisar' && viva(c));
 const candado = (d, f) => bloqueado(d, f) ? `<button class="cand si" data-a="gDesbloq" data-x="${d}|${f}">Desbloquear</button>` : `<button class="cand" data-a="gBloq" data-x="${d}|${f}">Bloquear día</button>`;
 const cuenta = (c) => `${c.citas} ${c.citas === 1 ? 'cita' : 'citas'}, ${c.huecos} ${c.huecos === 1 ? 'libre' : 'libres'}`;
@@ -753,8 +781,8 @@ function agenda() {
   } else {
     const ver = ancho ? hoyVan : hoyVan.filter((d) => d.id === (hoyVan.some((x) => x.id === G.doc) ? G.doc : hoyVan[0]?.id));
     cols = ver.map((d) => columna(G.f, d.id, ver.length < 4));
-    cabezas = ver.map((d, i) => ancho ? `<button class="ch" data-a="gDoc" data-x="${d.id}" title="Ver la semana de ${esc(d.n)}">${cara(d.id)}<b>${esc(d.n)}</b><small>${esc(G.filtro ? serv(G.filtro).n : hace(d.id))}</small><small>${bloqueado(d.id, G.f) ? 'Día bloqueado' : cuenta(cols[i])}</small></button>` : '');
-    const rail = ancho ? '' : `<div class="rail">${hoyVan.map((d) => `<button data-a="gDoc" data-x="${d.id}" aria-pressed="${ver[0]?.id === d.id}">${cara(d.id)}<span>${esc(d.n.split(' ').pop())}</span></button>`).join('')}</div>${ver[0] ? `<p class="uno"><b>${esc(ver[0].n)}</b><br>${esc(hace(ver[0].id))}. ${cuenta(cols[0])}</p>${candado(ver[0].id, G.f)}` : ''}`;
+    cabezas = ver.map((d, i) => ancho ? `<button class="ch" data-a="gDoc" data-x="${d.id}" title="Ver la semana de ${esc(d.n)}">${cara(d.id)}<b>${esc(d.n)}</b><small>${esc(G.filtro ? serv(G.filtro).n : hace(d.id))}</small><small>${bloqueado(d.id, G.f) ? 'Día bloqueado' : retraso(d.id, G.f) ? `<i class="mas">Va ${retraso(d.id, G.f)} min tarde</i>` : cuenta(cols[i])}</small></button>` : '');
+    const rail = ancho ? '' : `<div class="rail">${hoyVan.map((d) => `<button data-a="gDoc" data-x="${d.id}" aria-pressed="${ver[0]?.id === d.id}">${cara(d.id)}<span>${esc(d.n.split(' ').pop())}</span></button>`).join('')}</div>${ver[0] ? `<p class="uno"><b>${esc(ver[0].n)}</b><br>${esc(hace(ver[0].id))}. ${cuenta(cols[0])}${retraso(ver[0].id, G.f) ? `<br><i class="mas">Va ${retraso(ver[0].id, G.f)} min tarde</i>` : ''}</p>${candado(ver[0].id, G.f)}` : ''}`;
     cab = `<div class="ficha"><div><h1>${largo(G.f)}</h1><p>${hoyVan.length} ${hoyVan.length === 1 ? 'doctor' : 'doctores'}, ${cs.length} citas, ${cs.filter((c) => c.e === 'pendiente').length} por confirmar</p></div>${ancho ? filtro + nueva : ''}</div>${semana}${ancho ? '' : `<div class="tools">${filtro}${nueva}</div>${rail}`}${ancho ? clave.replace('</p>', faltan.length ? `<small>No atienden este día: ${esc(faltan.map((d) => d.n).join(', '))}</small></p>` : '</p>') : ''}`;
   }
   const horas = [8, 9, 10, 11, 12, 15, 16, 17, 18].map((h) => `<time style="top:${yDe(h * 60)}px">${h12(h * 60).replace(':00', '')}</time>`).join('');
@@ -770,7 +798,7 @@ function lado() {
    ${c.sin && c.e === 'pendiente' ? `<p class="nota">No respondió el recordatorio. Llama al ${esc(c.tel)} o libera la hora.</p>` : ''}${c.e === 'avisado' ? '<p class="nota">Ya se le avisó que debe elegir otra hora. Aún no responde.</p>' : ''}
    ${c.e === 'cancelada' ? `<div class="ofre"><b>${quiere.length ? 'Esta hora quedó libre' : 'Cita cancelada'}</b>${quiere.length ? `<small>Ofrécela a la lista de espera de ${esc(serv(c.s).n)}</small>${quiere.slice(0, 3).map((p) => `<button class="gran" data-a="gOfrece" data-x="${p.id}|${c.id}">Ofrecer a ${esc(p.n)}</button>`).join('')}` : '<small>No hay nadie en espera para esta hora.</small>'}</div>` : ''}
    ${c.dijo ? `<div class="dijo"><small>Escribió por WhatsApp</small>${esc(c.dijo)}</div>` : ''}
-   <dl><dt>Cuándo</dt><dd>${largo(c.f)}, ${h12(c.m)}</dd><dt>Servicio</dt><dd>${esc(serv(c.s).n)}, S/ ${serv(c.s).p}</dd><dt>Atiende</dt><dd class="at">${cara(c.d)}${esc(doc(c.d).n)}</dd><dt>Teléfono</dt><dd>${esc(c.tel || 'Sin teléfono')}</dd>${S.dni[c.n] ? `<dt>DNI</dt><dd>${esc(S.dni[c.n])}</dd>` : ''}<dt>Historial</dt><dd>${nf ? `<b class="rojo">${nf} ${nf === 1 ? 'falta' : 'faltas'}</b>` : 'Sin faltas'}</dd>${c.ad ? `<dt>Adelanto de S/ ${c.ad.m}</dt><dd>${ADEL[c.ad.e]}</dd>` : ''}<dt>Llegó por</dt><dd>${c.wa ? 'WhatsApp' : 'Recepción'}</dd></dl>
+   <dl><dt>Cuándo</dt><dd>${largo(c.f)}, ${h12(c.m)}</dd>${c.tar && espera1(c) ? `<dt>Hora con el retraso</dt><dd>${h12(c.m + c.tar)}</dd>` : ''}<dt>Servicio</dt><dd>${esc(serv(c.s).n)}, S/ ${serv(c.s).p}</dd><dt>Atiende</dt><dd class="at">${cara(c.d)}${esc(doc(c.d).n)}</dd><dt>Teléfono</dt><dd>${esc(c.tel || 'Sin teléfono')}</dd>${S.dni[c.n] ? `<dt>DNI</dt><dd>${esc(S.dni[c.n])}</dd>` : ''}<dt>Historial</dt><dd>${nf ? `<b class="rojo">${nf} ${nf === 1 ? 'falta' : 'faltas'}</b>` : 'Sin faltas'}</dd>${c.ad ? `<dt>Adelanto de S/ ${c.ad.m}</dt><dd>${ADEL[c.ad.e]}</dd>` : ''}<dt>Llegó por</dt><dd>${c.wa ? 'WhatsApp' : 'Recepción'}</dd></dl>
    <div class="acc">${activa && c.ad?.e === 'revisar' && G.modo === 'ver' ? `<button class="gran" data-a="gPago" data-x="${c.id}">Sí me llegó el Yape</button>` : ''}${activa ? (G.modo === 'cancelar' ? '<p>¿Seguro? La hora quedará libre.</p><button class="sec rojo" data-a="gEstado" data-x="cancelada">Sí, cancelar la cita</button><button class="sec" data-a="gModo" data-x="ver">No, volver</button>'
     : `<button class="${c.ad?.e === 'revisar' ? 'sec' : 'gran'}" data-a="gEstado" data-x="llego">Ya llegó</button><button class="sec" data-a="gEstado" data-x="falto">No vino</button><button class="sec" data-a="gMover">Cambiar hora</button><button class="sec rojo" data-a="gModo" data-x="cancelar">${c.sin && c.e === 'pendiente' ? 'Liberar la hora' : 'Cancelar cita'}</button>`)
     : c.e === 'cancelada' ? '' : '<button class="sec" data-a="gEstado" data-x="confirmada">Deshacer</button>'}</div></aside>`;
@@ -903,13 +931,71 @@ function marca() {
   document.querySelectorAll('[data-logo]').forEach((e) => (e.innerHTML = I[T().logo]));
   const [a, b] = COLORES[S.color] || COLORES.azul; document.documentElement.style.setProperty('--c', a); document.documentElement.style.setProperty('--cs', b);
 }
+/* ───────── Celular del doctor ───────── */
+let D = {}, tDoc, tLlega;
+function refrescaDoc() { clearTimeout(tDoc); if (document.body.dataset.v === 'doc') tDoc = setTimeout(() => document.body.dataset.v === 'doc' && pintaDoc(), 0); }
+/* Quién está dentro, quién espera, quién falta llegar y a quiénes alcanza un retraso. */
+function grupos() {
+  const cs = todas(D.f).filter((c) => c.d === D.d && c.e !== 'cancelada'), dentro = cs.find((c) => c.e === 'llego' && c.at === 'dentro');
+  const sala = cs.filter((c) => c.e === 'llego' && c.at === 'sala'), vienen = cs.filter((c) => viva(c) && c.e !== 'avisado'), todos = cs.filter((c) => sala.includes(c) || vienen.includes(c));
+  const sigue = sala[0] || vienen[0], ref = (dentro || todos[0])?.m, turno = todos.filter((c) => (c.m < 780) === (ref < 780));
+  return { cs, dentro, sala, vienen, todos, sigue, turno, tarde: retraso(D.d, D.f), ya: cs.filter((c) => c !== dentro && !todos.includes(c)) };
+}
+function preparaDoc() {
+  const eq = equipo(); if (!eq.some((d) => d.id === D.d)) D = {};
+  if (!D.d) D.d = (eq.find((d) => atiende(d.id, primerDia())) || eq[0]).id;
+  if (!D.f) { const dias = abiertos(18).filter((f) => atiende(D.d, f)); D.f = dias.find((f) => todas(f).some((c) => c.d === D.d && (espera1(c) || (c.e === 'llego' && c.at === 'dentro')))) || dias[0] || hoy(); }
+}
+const cuantos = (n) => `${n} ${n === 1 ? 'paciente' : 'pacientes'}`;
+const textoTarde = (c, min) => `Disculpa, la consulta va con *${min} minutos* de retraso. Tu cita de las ${h12(c.m)} será cerca de las *${h12(c.m + min)}*`;
+function pintaDoc(entra) {
+  preparaDoc();
+  const g = grupos(), d = doc(D.d), a = g.dentro || g.sigue, resto = g.todos.filter((c) => c !== a), y = $('mlista')?.scrollTop || 0;
+  const hora = (c) => (c.tar && espera1(c) ? `<s>${h12(c.m)}</s>${h12(c.m + c.tar)}` : h12(c.m));
+  const fila = (c, ya) => `<div class="paso1${ya ? ' ya' : ''}"><time>${hora(c)}</time><div><b>${esc(c.n)}</b><small>${esc(serv(c.s).n)}</small></div><em${c.at === 'sala' ? ' class="si"' : ''}>${ya && c.e === 'llego' ? 'Se atendió' : estado(c)}</em></div>`;
+  const parte = (t, cs, ya) => (cs.length ? `<h2>${t}</h2>${cs.map((c) => fila(c, ya)).join('')}` : '');
+  const llego = a && a.at === 'sala', vino = g.ya.filter((c) => c.e === 'llego').length, falto = g.ya.filter((c) => c.e === 'falto').length;
+  $('md').innerHTML = `<header>${cara(d.id)}<div><select id="mDoc" aria-label="Doctor">${equipo().map((x) => `<option value="${x.id}" ${x.id === d.id ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select><small>${largo(D.f)}</small></div></header>
+   <div id="mlista">${g.tarde ? `<div class="tarde"><p><b>Vas ${g.tarde} minutos tarde</b>${cuantos(g.todos.filter((c) => c.tar && c.tel).length)} ya lo ${g.todos.filter((c) => c.tar && c.tel).length === 1 ? 'sabe' : 'saben'}</p><button data-a="mTiempo">Ya voy a tiempo</button></div>` : ''}
+   ${a ? `<div class="turno"><span>${g.dentro ? 'En consulta' : llego ? 'Sigue, ya está en sala' : 'Sigue, aún no llega'}</span><h1>${esc(a.n)}</h1><p>${h12(a.m)}${a.tar && !g.dentro ? `, ahora ${h12(a.m + a.tar)}` : ''}, ${esc(serv(a.s).n)}</p>${a.dijo ? `<q>${esc(a.dijo)}</q>` : ''}${g.dentro ? `<button data-a="mListo" data-x="${a.id}">Terminé la consulta</button>` : llego ? `<button data-a="mPasa" data-x="${a.id}">Que pase</button>` : `<button class="claro" data-a="mFalto" data-x="${a.id}">No vino</button>`}</div>`
+    : g.cs.length ? `<div class="turno"><h1>Terminaste el día</h1><p>Atendiste a ${cuantos(vino)}${falto ? `. ${falto} no ${falto === 1 ? 'vino' : 'vinieron'}` : ''}.</p></div>` : '<p class="vacio">No tienes citas este día. Cuando alguien reserve contigo, aparecerá aquí.</p>'}
+   ${parte(a && a.m < 780 ? 'En la mañana' : 'Después', resto.filter((c) => c.m < 780))}${parte('En la tarde', resto.filter((c) => c.m >= 780))}${parte('Ya pasaron', g.ya, true)}</div>
+   ${g.todos.length ? `<footer><button class="sec" data-a="mHoja">${g.tarde ? 'Cambiar el retraso' : 'Voy tarde'}</button></footer>` : ''}`;
+  $('mlista').scrollTop = y; $('mDoc').onchange = (e) => { D = { d: e.target.value }; pintaDoc(); $('mlista').scrollTop = 0; };
+  if (!g.todos.length) D.hoja = false;
+  const h = $('hoja'), van = D.todo ? g.todos : g.turno, con = van.filter((c) => c.tel).length, dos = g.todos.length > g.turno.length;
+  h.hidden = !D.hoja; $('md').inert = !!D.hoja; h.classList.toggle('entra', !!entra);
+  if (D.hoja) {
+    h.innerHTML = `<div role="dialog" aria-label="Avisar que vas tarde"><h2>¿Cuánto te vas a retrasar?</h2><div class="horas">${[10, 20, 30, 45].map((n) => `<button class="op" data-a="mMin" data-x="${n}" aria-pressed="${n === D.min}">${n}<small>min</small></button>`).join('')}</div>
+     ${dos ? `<h3>¿A quién le avisamos?</h3><div class="aquien"><button class="op" data-a="mTodo" data-x="" aria-pressed="${!D.todo}">Solo la mañana<small>${cuantos(g.turno.length)}</small></button><button class="op" data-a="mTodo" data-x="1" aria-pressed="${!!D.todo}">Todo el día<small>${cuantos(g.todos.length)}</small></button></div>` : ''}
+     <div class="dijo"><small>Mensaje que recibirán por WhatsApp</small>${negrita(textoTarde(van.find((c) => c.tel === TEL) || van[0], D.min))}</div>${con < van.length ? `<p class="nota">${cuantos(van.length - con)} sin teléfono. Recepción debe avisarle.</p>` : ''}
+     <div class="acc"><button class="gran" data-a="mAvisa">Avisar a ${cuantos(con)}</button><button class="sec" data-a="mHoja">Volver</button></div></div>`;
+    if (entra) h.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+  } else h.innerHTML = '';
+  llegan();
+}
+/* En la demostración los pacientes van llegando solos; en el sistema real lo marca recepción. */
+function llegan() {
+  clearTimeout(tLlega); const v = vuelta, g = grupos(); if (D.hoja || g.sala.length || !g.vienen.length) return;
+  tLlega = setTimeout(() => { if (v !== vuelta || document.body.dataset.v !== 'doc' || D.hoja) return; const c = grupos().vienen[0]; if (c) editar(c.id, { e: 'llego', at: 'sala', sin: false }); }, g.dentro ? 3200 : 2200);
+}
+function avisaTarde(min) {
+  const g = grupos(), van = min ? (D.todo ? g.todos : g.turno) : g.todos.filter((c) => c.tar), otros = min ? g.todos.filter((c) => !van.includes(c) && c.tar) : [], mia = van.find((c) => c.tel === TEL), con = van.filter((c) => c.tel).length;
+  van.forEach((c) => editar(c.id, { tar: min })); otros.forEach((c) => editar(c.id, { tar: 0 })); D.hoja = false; pintaDoc(); $('mlista').scrollTop = 0;
+  aviso(min ? `${doc(D.d).n} va ${min} min tarde` : `${doc(D.d).n} ya va a tiempo`, `Avisamos a ${cuantos(con)} por WhatsApp`);
+  const libre = !mia && otros.find((c) => c.tel === TEL), suya = mia || libre;
+  if (!suya) return; chat.id = suya.id; quitaPildora();
+  if (!min || libre) return responde(`Buenas noticias: ya vamos a tiempo. Te esperamos a las *${h12(suya.m)}*`, {}, 800);
+  responde(textoTarde(mia, min), { bot: [{ t: 'Está bien, espero', f: () => { burbuja('Está bien, espero', { yo: true }); aviso('Esperará al doctor', `${mia.n}, ${h12(mia.m + min)}`); responde('Gracias por tu paciencia.', {}, 700); } }, ...(viva(mia) ? [{ t: 'Cambiar hora', queda: true, f: () => vigente(mia.id) && abrirWeb({ mover: mia.id, s: mia.s }) }] : [])] }, 900);
+}
 /* ───────── Botones ───────── */
 const chica = () => innerWidth < 900;
 function vista(v) {
   if (v === 'juntos' && chica()) v = 'cel';
-  document.body.dataset.v = v; if (v !== 'cel') $('punto').hidden = true;
+  document.body.dataset.v = v; if (panelVisto()) $('punto').hidden = true; if (telVisto()) { $('punto2').hidden = true; abajoChat(); }
   document.querySelectorAll('[data-a=vista]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.x === v));
-  if (v !== 'cel') { pintaPanel(); document.querySelector('.cita.nueva')?.scrollIntoView({ block: 'center', inline: 'center' }); if (!G.nueva && $('lista')?.scrollTop === 0) alDia(); olvida(); }
+  if (v === 'doc') return pintaDoc();
+  if (panelVisto()) { pintaPanel(); document.querySelector('.cita.nueva')?.scrollIntoView({ block: 'center', inline: 'center' }); if (!G.nueva && $('lista')?.scrollTop === 0) alDia(); olvida(); }
 }
 const H = {
   vista: (x) => vista(x), ejemplo: (_, b) => teclea(b.textContent), cerrarWeb: () => { if (R.paso !== 'fin') cerrarWeb(); },
@@ -925,13 +1011,17 @@ const H = {
   gDoc: (x) => { G.doc = x || null; G.sel = null; G.modo = 'ver'; pintaPanel(); $('lista').scrollTo(0, 0); alDia(); },
   gLibre: (x) => { const [f, d, m] = x.split('|'); G.sel = null; abrirEditor(null, { f, d, m: +m }); }, gNueva: () => { G.sel = null; abrirEditor(); }, gMover: () => abrirEditor(buscar(G.sel)),
   gEstado: (x) => {
-    const id = G.sel; let ad; if (x === 'cancelada') ad = cancela(id, true); else editar(id, { e: x, sin: false });
+    const id = G.sel; let ad; if (x === 'cancelada') ad = cancela(id, true); else editar(id, { e: x, sin: false, at: x === 'llego' ? 'sala' : null });
     G.modo = 'ver'; pintaPanel(); const c = buscar(id); if (c.tel !== TEL) return; quitaPildora();
     if (x === 'cancelada') responde(`La clínica canceló tu cita. Disculpa la molestia.${avisaAdelanto(ad)} Puedes elegir otra hora aquí:`, { bot: [enlace({ s: c.s })] }, 800);
     if (x === 'falto') responde('Te esperamos y no pudiste venir. ¿Quieres elegir otra hora?', { bot: [enlace({ s: c.s, otro: c.n !== PACIENTE })] }, 800);
   },
   gBloq: (x) => { const [d, f] = x.split('|'); G.bl = { d, f }; G.sel = null; G.modo = 'bloquear'; pintaPanel(); }, gBloqSi: () => bloquear(),
   gDesbloq: (x) => { const [d, f] = x.split('|'); S.bloq = S.bloq.filter((y) => y !== x); todas(f).filter((c) => c.d === d && c.e === 'avisado').forEach((c) => editar(c.id, { e: 'pendiente' })); guardar(); pintaPanel(); aviso('Día desbloqueado', 'Ya se puede reservar otra vez'); },
+  mHoja: () => { D.hoja = !D.hoja; if (D.hoja) { const g = grupos(); D.min = g.tarde || 20; D.todo = !g.turno.some((c) => c.tel === TEL) && g.todos.some((c) => c.tel === TEL); } pintaDoc(D.hoja); },
+  mMin: (x) => { D.min = +x; pintaDoc(); }, mTodo: (x) => { D.todo = !!x; pintaDoc(); }, mAvisa: () => avisaTarde(D.min), mTiempo: () => avisaTarde(0),
+  mPasa: (x) => { editar(x, { at: 'dentro' }); const c = buscar(x); if (c.tel === TEL) responde('Ya puedes pasar. Te están esperando.', {}, 700); $('mlista').scrollTop = 0; }, mListo: (x) => { editar(x, { at: 'listo', tar: 0 }); $('mlista').scrollTop = 0; },
+  mFalto: (x) => { editar(x, { e: 'falto', sin: false, tar: 0 }); const c = buscar(x); aviso('No vino', `${c.n}, ${h12(c.m)}`); if (c.tel === TEL) responde('Te esperamos y no pudiste venir. ¿Quieres elegir otra hora?', { bot: [enlace({ s: c.s })] }, 800); },
   gIr: (x) => { G.tab = 'agenda'; G.doc = null; H.gDia(x); }, gOtraHora: (x) => { const c = buscar(x); G.tab = 'agenda'; G.doc = null; G.filtro = ''; G.sel = null; abrirEditor(null); Object.assign(G.ed, { n: c.n, tel: c.tel, s: c.s, d: c.d }); ajustaEd(); if (G.ed.f) { G.f = G.ed.f; pintaPanel(); } },
   gOfrece: (x) => ofrecer(...x.split('|')), gVer: (x) => verCita(buscar(x)), gReprog: (x) => { const c = buscar(x); verCita(c); G.sel = x; abrirEditor(c); },
   gLibera: (x) => { G.sel = x; H.gEstado('cancelada'); verCita(buscar(x)); G.sel = x; pintaPanel(); }, gQuita: (x) => { S.fuera.push(x); guardar(); pintaPanel(); },
@@ -943,15 +1033,15 @@ const H = {
   aColor: (x) => { S.color = x; guardar(); marca(); pintaPanel(); }, aOn: (x) => { S.serv[x] = { ...S.serv[x], on: !serv(x).on }; guardar(); pintaPanel(); },
 };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) { const y = $('lado')?.scrollTop; H[b.dataset.a](b.dataset.x, b); if (b.dataset.a === 'eHora' && $('lado')) $('lado').scrollTop = y; } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (document.body.classList.contains('grabar')) H.salirGrabar(); else if ($('tel').classList.contains('abierta')) H.cerrarWeb(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (document.body.classList.contains('grabar')) H.salirGrabar(); else if (D.hoja) H.mHoja(); else if ($('tel').classList.contains('abierta')) H.cerrarWeb(); } });
 /* Dos ventanas abiertas a la vez (paciente y clínica) se mantienen iguales. */
-addEventListener('storage', (e) => { if (e.key !== LLAVE) return; const antes = new Set(S.citas.map((c) => c.id)); leer(); marca(); const n = S.citas.find((c) => !antes.has(c.id)); if (n) { if (n.wa) aviso('Nueva cita por WhatsApp', `${n.n}, ${serv(n.s)?.n || ''}, ${corto(n.f)} ${h12(n.m)}`); verCita(n); } else if (G.modo !== 'editar') pintaPanel(); });
+addEventListener('storage', (e) => { if (e.key !== LLAVE) return; refrescaDoc(); const antes = new Set(S.citas.map((c) => c.id)); leer(); marca(); const n = S.citas.find((c) => !antes.has(c.id)); if (n) { if (n.wa) aviso('Nueva cita por WhatsApp', `${n.n}, ${serv(n.s)?.n || ''}, ${corto(n.f)} ${h12(n.m)}`); verCita(n); } else if (G.modo !== 'editar') pintaPanel(); });
 let eraAmplio = amplio();
 new ResizeObserver(() => { if ($('panel').clientWidth && amplio() !== eraAmplio) { eraAmplio = amplio(); if (G.modo !== 'editar') { pintaPanel(); alDia(); } } }).observe($('panel'));
 let eraChica = chica();
-addEventListener('resize', () => { if (chica() !== eraChica) { eraChica = chica(); vista(eraChica ? 'cel' : 'juntos'); } });
-marca(); iniciarChat(); vista(location.hash === '#clinica' ? 'panel' : location.hash === '#paciente' ? 'cel' : 'juntos'); pintaPanel(); alDia();
-if (location.hash === '#prueba') window.__t = { misFaltas, misCitas, medir, porResolver, listaEspera, bloqueado, faltas, doc, atiende, serv, equipo, entiende, libres, todas, abiertos, buscar, hoy, mas, get S() { return S; }, get chat() { return chat; } };
+addEventListener('resize', () => { if (chica() !== eraChica) { eraChica = chica(); vista(document.body.dataset.v === 'doc' ? 'doc' : eraChica ? 'cel' : 'juntos'); } });
+marca(); iniciarChat(); document.body.dataset.v = 'juntos'; vista(location.hash === '#clinica' ? 'panel' : location.hash === '#doctor' ? 'doc' : location.hash === '#paciente' ? 'cel' : 'juntos'); pintaPanel(); alDia();
+if (location.hash === '#prueba') window.__t = { grupos, get D() { return D; }, misFaltas, misCitas, medir, porResolver, listaEspera, bloqueado, faltas, doc, atiende, serv, equipo, entiende, libres, todas, abiertos, buscar, hoy, mas, get S() { return S; }, get chat() { return chat; } };
 }
 </script>
 </body>
