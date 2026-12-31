@@ -279,6 +279,18 @@ label small{font-weight:400;color:var(--ink2);font-size:14px}
 #hoja h2{font-size:23px;line-height:1.15}#hoja h3{font-size:15px;font-weight:600;margin:18px 0 8px}#hoja .horas{grid-template-columns:repeat(4,1fr);margin-top:14px}#hoja .horas button{min-height:58px;font-size:20px;font-weight:600;line-height:1.1}#hoja .horas small{display:block;font-size:13px;font-weight:400}
 .aquien{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aquien button{min-height:54px;border:1.5px solid var(--line);border-radius:8px;font-weight:600;line-height:1.2;font-size:15px}.aquien small{display:block;font-weight:400;font-size:13.5px}
 .mas{font-style:normal;font-weight:600;color:var(--esp);white-space:nowrap}
+#md nav{flex:none;display:flex;border-bottom:1px solid var(--line);padding:0 18px;gap:22px}#md nav button{min-height:46px;color:var(--ink2);font-weight:500}#md nav [aria-pressed=true]{color:var(--ink);font-weight:600;background:linear-gradient(var(--c),var(--c)) 0 100%/100% 3px no-repeat}
+.mes{display:flex;align-items:center;justify-content:space-between;padding:10px 6px 4px 18px}.mes h1{font-size:23px;font-weight:600}.mes h1::first-letter{text-transform:uppercase}.mes .ico:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 14px}.cal>span{font-size:13px;color:var(--ink2);padding:2px 6px}
+.cal button,.cal i{min-height:56px;border-radius:6px;padding:5px 6px;font-style:normal;text-align:left;font-size:15px;line-height:1.2;color:var(--ink2);display:flex;flex-direction:column;justify-content:space-between}
+.cal button{color:var(--ink);background:color-mix(in srgb,var(--c) var(--o),#fff);font-weight:600}.cal button.osc{color:#fff}.cal button.ayer{opacity:.55}.cal small{font-size:13px;font-weight:400;white-space:nowrap}.cal .hoy{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.cal [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.escala{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);padding:10px 18px 0}.escala u{width:20px;height:12px;border-radius:3px;background:color-mix(in srgb,var(--c) var(--o),#fff)}
+#mlista .eldia{font-size:20px;margin:18px 18px 2px}.eldia::first-letter{text-transform:uppercase}.eldia+p{margin:0 18px 12px;color:var(--ink2);font-size:15.5px}.eldia+p b{color:var(--ink);font-weight:600}
+.paso1.hueco{color:var(--ink2);font-size:15px;background:repeating-linear-gradient(135deg,#f6f7fb 0 6px,#fff 6px 12px)}.paso1.hueco time{width:auto}
+.hacer{margin-top:10px;border-top:1px solid var(--ink)}.hacer>div{display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}.hacer>div>div{flex:1}.hacer b{display:block;font-weight:600;font-size:17px;line-height:1.3}.hacer small{display:block;font-size:15px;color:var(--ink2);margin-top:2px;max-width:60em}.hacer .gran,.hacer .sec{flex:none;width:auto;min-width:132px;min-height:46px;font-size:15px;padding:0 16px}.hacer .sw{flex:none}.hacer .bien{color:var(--ok)}
+@container (max-width:460px){.hacer>div{gap:12px;flex-wrap:wrap}.hacer>div>div{flex:1 1 200px}.hacer .gran,.hacer .sec{flex:1 1 100%}}
+@media(max-width:380px){.cal{padding:0 10px;gap:3px}.cal button,.cal i{padding:5px 4px}.cal small{font-size:12px;letter-spacing:-.02em}}
 @keyframes hoja{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style>
@@ -374,7 +386,7 @@ const TEL = '555 010 234'; /* número de la paciente de ejemplo */
 
 /* ───────── Guardado (solo en este navegador) ───────── */
 const LLAVE = 'citas-clinica-demo-2';
-const nuevo = () => ({ tipo: 'general', nombre: '', color: 'azul', serv: {}, doc: {}, citas: [], cambios: {}, regla: { limite: 2, desde: 2, monto: 20 }, bloq: [], espera: [], fuera: [], dni: {} });
+const nuevo = () => ({ tipo: 'general', nombre: '', color: 'azul', serv: {}, doc: {}, citas: [], cambios: {}, regla: { limite: 2, desde: 2, monto: 20, libera: false }, volver: null, bloq: [], espera: [], fuera: [], dni: {} });
 let S = nuevo();
 const leer = () => { try { let x = JSON.parse(localStorage.getItem(LLAVE)); if (!x) { const v = JSON.parse(localStorage.getItem('citas-clinica-demo-1')); if (v) x = { tipo: v.tipo, nombre: v.nombre, color: v.color, serv: v.serv }; } if (x && TIPOS[x.tipo]) S = { ...nuevo(), ...x }; } catch { /* sin guardado */ } };
 const guardar = () => { refrescaDoc(); try { localStorage.setItem(LLAVE, JSON.stringify(S)); } catch { /* sin guardado */ } };
@@ -569,7 +581,7 @@ function botonesCita(c) {
 const vigente = (id) => { const c = buscar(id); if (c && viva(c)) { chat.id = id; return true; } responde('Esa cita ya no está activa. Puedes sacar una nueva aquí:', { bot: [enlace({})] }, 600); return false; };
 async function confirmaEnChat(c, movida) {
   const v = vuelta, yo = c.n === PACIENTE, te = yo ? 'Te esperamos' : 'Los esperamos';
-  const mas1 = c.ad?.e === 'revisar' && !movida ? `\n\nLa clínica revisará tu Yape de S/ ${c.ad.m} y te avisaremos por aquí.` : misFaltas() ? '\n\nUn día antes te pediremos confirmar. Si no respondes, la hora se libera.' : '';
+  const mas1 = c.ad?.e === 'revisar' && !movida ? `\n\nLa clínica revisará tu Yape de S/ ${c.ad.m} y te avisaremos por aquí.` : misFaltas() || S.regla.libera ? '\n\nUn día antes te pediremos confirmar. Si no respondes, la hora se libera.' : '';
   await responde((movida ? `Listo, cambié la cita. ${te} en ${DIRECCION}.` : `Listo, ${yo ? 'tu cita está separada' : `la cita de *${c.n}* está separada`}. ${te} en ${DIRECCION}.`) + mas1, { antes: pase(c), bot: botonesCita(c) }, 800);
   await espera(900); if (v !== vuelta || !viva(buscar(c.id))) return;
   pildora(c.f === hoy() ? 'Ver el recordatorio' : 'Ver qué pasa un día antes', () => recordatorio(c.id));
@@ -579,7 +591,7 @@ async function recordatorio(id) {
   const c = buscar(id), v = vuelta; if (!c || !viva(c)) return;
   const yo = c.n === PACIENTE;
   sello(c.f === hoy() ? 'Unas horas antes' : 'Un día antes');
-  await responde(`Hola, ${PACIENTE.split(' ')[0]}. Te recordamos ${yo ? 'tu cita' : 'la cita de ' + c.n.split(' ')[0]} en *${nombre()}*: *${largo(c.f)}, ${h12(c.m)}*.\n\n¿Confirmas que ${yo ? 'vienes' : 'vienen'}?${misFaltas() ? ' Si no respondes, la hora se libera.' : ''}`, { bot: [
+  await responde(`Hola, ${PACIENTE.split(' ')[0]}. Te recordamos ${yo ? 'tu cita' : 'la cita de ' + c.n.split(' ')[0]} en *${nombre()}*: *${largo(c.f)}, ${h12(c.m)}*.\n\n¿Confirmas que ${yo ? 'vienes' : 'vienen'}?${misFaltas() || S.regla.libera ? ' Si no respondes, la hora se libera.' : ''}`, { bot: [
     { t: 'Sí, confirmo', f: () => { quitaPildora(); burbuja('Sí, confirmo', { yo: true }); if (!vigente(id)) return; editar(id, { e: 'confirmada', sin: false }); const x = buscar(id); aviso('Asistencia confirmada', `${x.n}, ${h12(x.m)}`); verCita(x); responde('¡Gracias! Nos vemos.', {}, 700); } },
     { t: 'Cambiar hora', queda: true, f: () => vigente(id) && abrirWeb({ mover: id, s: c.s }) },
     { t: 'No podré ir', f: () => { quitaPildora(); if (vigente(id)) preguntaCancelar(); } }] });
@@ -588,8 +600,9 @@ async function recordatorio(id) {
 function sinRespuesta(id) {
   const c = buscar(id); if (!viva(c) || c.e === 'confirmada') return;
   sello('Tres horas después');
-  if (!misFaltas()) { editar(id, { sin: true }); aviso('No confirmó su cita', `${c.n}, ${h12(c.m)}. Llámala o libera la hora`); return verCita(c); }
-  const ad = cancela(id); aviso('Hora liberada', `${c.n} no confirmó y ya tenía una falta`); verCita(c);
+  if (!misFaltas() && !S.regla.libera) { editar(id, { sin: true }); aviso('No confirmó su cita', `${c.n}, ${h12(c.m)}. Llámala o libera la hora`); return verCita(c); }
+  const ad = cancela(id); aviso('Hora liberada', `${c.n} no confirmó${misFaltas() ? ' y ya tenía una falta' : ''}`); verCita(c);
+  const pasa = S.regla.libera && quienQuiere(buscar(id)).find((p) => p.tel !== TEL); if (pasa) setTimeout(() => ofrecer(pasa.id, id), 2600);
   responde(`Como no confirmaste, liberamos la hora para otro paciente.${avisaAdelanto(ad)} Puedes elegir otra aquí:`, { bot: [enlace({ s: c.s })] }, 800);
 }
 /* Lista de espera */
@@ -731,7 +744,7 @@ function aviso(t, x, urge) {
 /* El resaltado dura unos segundos desde que el panel está a la vista. */
 function olvida() { const id = G.nueva; if (id && panelVisto()) setTimeout(() => { if (G.nueva === id) G.nueva = null; }, 4600); }
 function verCita(c) {
-  if (c.tel === TEL) D = { d: c.d, f: c.f };
+  if (c.tel === TEL) D = { d: c.d, f: c.f, mes: D.mes && c.f.slice(0, 7), cal: c.f };
   const ancho = amplio();
   Object.assign(G, { doc: ancho ? null : c.d, tab: 'agenda', f: c.f, filtro: '', sel: ancho ? c.id : null, modo: 'ver', nueva: c.id }); pintaPanel();
   document.querySelector('.cita.nueva')?.scrollIntoView({ block: 'center', inline: 'center' });
@@ -864,14 +877,36 @@ function almanaque(r) {
   }
   return `<div class="alm">${h}</div>`;
 }
+/* Escribe a quienes faltaron en los últimos 7 días. En la demostración, uno de cada tres elige otra hora. */
+const sinCita = (r) => { const ya = new Set(S.citas.filter((c) => viva(c) && c.f >= hoy()).map((c) => c.tel)); return r.faltaron.filter((c) => c.tel && !ya.has(c.tel)); };
+const semana7 = (r) => { const v = new Set(); return sinCita(r).filter((c) => c.f >= mas(hoy(), -7) && !v.has(c.tel) && v.add(c.tel)); };
+function recupera() {
+  const cs = semana7(medir()), v = vuelta; if (!cs.length) return;
+  S.volver = { n: cs.length, si: 0, s: 0 }; guardar(); pintaPanel(); aviso('Mensajes enviados', `${cuantos(cs.length)} pueden elegir otra hora desde su WhatsApp`);
+  const mia = cs.find((c) => c.tel === TEL); if (mia) { quitaPildora(); responde('Hace poco no pudiste venir a tu cita. ¿Quieres elegir otra hora?', { bot: [enlace({ s: mia.s })] }, 900); }
+  setTimeout(() => {
+    if (v !== vuelta) return; let si = 0, s = 0;
+    cs.filter((c) => c.tel !== TEL).forEach((c, i) => { const p = i % 3 === 0 && proxima(c.s, c.d, mas(hoy(), 1)); if (p) { S.citas.push({ id: `n${Date.now()}${i}`, t: S.tipo, f: p.f, m: p.m, s: c.s, d: c.d, n: c.n, tel: c.tel, wa: true, e: 'confirmada', rec2: true }); si++; s += serv(c.s).p; } });
+    S.volver = { n: cs.length, si, s }; guardar(); if (G.modo !== 'editar') pintaPanel(); aviso(`${si} ya tienen nueva hora`, `S/ ${s} que vuelven a la agenda`);
+  }, 3000);
+}
+function soluciones(r) {
+  const s7 = semana7(r), vale = s7.reduce((x, c) => x + serv(c.s).p, 0), man = porResolver().filter((c) => c.sin && c.e === 'pendiente').length, calla = r.faltaron.filter((c) => c.o != null && num(c.id) % 3 === 0).length, repite = r.faltaron.filter((c) => faltas(c) > 1).length, w = S.volver, n = (x) => x.toLocaleString('es-PE');
+  const fila = (b, x, a) => `<div><div><b>${b}</b><small>${x}</small></div>${a}</div>`, sw = (a, on, l) => `<button class="sw" role="switch" aria-checked="${on}" aria-label="${l}" data-a="${a}"></button>`;
+  return `<h2>Qué hacer para recuperarlas</h2><div class="hacer">${w ? fila(w.si ? `<span class="bien">${w.si} de ${w.n} ya tienen nueva hora</span>` : `Escribimos a ${cuantos(w.n)}`, w.si ? `Son S/ ${n(w.s)} que vuelven a la agenda. A los demás, llámalos.` : 'Esperando que elijan su nueva hora.', '') : s7.length ? fila(`Escríbeles a los ${s7.length} que faltaron esta semana`, `Reciben un WhatsApp para elegir otra hora. Sus citas valen S/ ${n(vale)}.`, '<button class="gran" data-a="gRecupera">Escribirles</button>') : ''}
+   ${man ? fila(`${man} ${man === 1 ? 'paciente podría' : 'pacientes podrían'} faltar mañana`, 'No respondieron el recordatorio. Llámalos hoy, antes de perder la hora.', '<button class="sec" data-a="tab" data-x="pendientes">Ver quiénes</button>') : ''}
+   ${fila('Si no confirma, que su hora pase a otro', `${calla} de los ${n(r.f)} nunca confirmaron. La hora se libera sola y se ofrece a la lista de espera.`, sw('gLiberaSola', !!S.regla.libera, 'Liberar la hora si no confirma'))}
+   ${fila('Pedir adelanto a quien ya faltó', `${repite} de los ${n(r.f)} ya habían faltado antes. Desde ${S.regla.desde || 2} ${S.regla.desde === 1 ? 'falta' : 'faltas'}, reservan con S/ ${S.regla.monto} que se descuentan del total.`, sw('gAdel', S.regla.desde > 0, 'Pedir adelanto a quien ya faltó'))}</div>`;
+}
 function resultados() {
   const r = medir(), n = (x) => x.toLocaleString('es-PE'), cada = r.f ? Math.round(r.n / r.f) : 0;
-  const conCita = new Set(S.citas.filter((c) => viva(c) && c.f >= hoy()).map((c) => c.tel)), llamar = r.faltaron.filter((c) => c.tel && !conCita.has(c.tel)).slice(0, 5);
-  return `<section id="otra"><h1 class="dicho">${r.f ? `En 30 días se perdieron <em>${n(r.f)} citas</em>${cada > 1 ? `, 1 de cada ${cada}` : ''}` : 'Nadie faltó en 30 días'}</h1><p>${r.f ? `Esas horas valían <b>S/ ${n(r.perdido)}</b>. ` : ''}${r.rec ? `La lista de espera llenó otras ${r.rec} que se habían cancelado y trajo <b>S/ ${n(r.ganado)}</b>.` : ''}</p>
+  const llamar = sinCita(r).slice(0, 5);
+  return `<section id="otra"><h1 class="dicho">${r.f ? `<em>${n(r.f)} pacientes</em> sacaron cita y no vinieron` : 'Nadie faltó en 30 días'}</h1><p>${r.f ? `En 30 días, ${cada > 1 ? `1 de cada ${cada}` : 'casi todos'}. Son <b>S/ ${n(r.perdido)}</b> que no se cobraron. ` : ''}Las citas canceladas a tiempo no cuentan aquí.</p>
+   ${soluciones(r)}
    <div class="mitad"><div><h2>Qué días faltaron</h2>${almanaque(r)}<p class="pista">${EQUIS} Una cita perdida. Toca un día para ver quién fue.</p>${r.hora ? `<p style="margin-top:14px">La hora que más falla es <b>${h12(r.hora.k * 60).replace(':00', '')}</b> Faltaron ${r.hora.f} de ${r.hora.n}. Confirma esas citas primero.</p>` : ''}</div>
-   <div>${llamar.length ? `<h2>Dales otra hora</h2><p>Los últimos que faltaron y aún no tienen cita.</p>${llamar.map((c) => `<div class="pen"><div><b>${esc(c.n)}</b><small><span class="tel">${esc(c.tel)}</span>, faltó ${c.f === hoy() ? 'hoy' : 'el ' + fmt(c.f, { weekday: 'long', day: 'numeric' }).replace(',', '')}</small></div><div class="bts"><button class="sec" data-a="gOtraHora" data-x="${c.id}">Dar hora</button></div></div>`).join('')}` : ''}
+   <div>${llamar.length ? `<h2>Llámalos y dales otra hora</h2><p>Los últimos que faltaron y siguen sin cita.</p>${llamar.map((c) => `<div class="pen"><div><b>${esc(c.n)}</b><small><span class="tel">${esc(c.tel)}</span>, faltó ${c.f === hoy() ? 'hoy' : 'el ' + fmt(c.f, { weekday: 'long', day: 'numeric' }).replace(',', '')}</small></div><div class="bts"><button class="sec" data-a="gOtraHora" data-x="${c.id}">Dar hora</button></div></div>`).join('')}` : ''}
    <h2>Por doctor</h2><table class="lib"><thead><tr><th>Doctor</th><th>Faltaron</th><th>Se perdió</th></tr></thead><tbody>${r.docs.map((x) => `<tr><td><div>${cara(x.d.id)}${esc(x.d.n)}</div></td><td>${x.f} de ${x.n}</td><td>S/ ${n(x.s)}</td></tr>`).join('')}</tbody></table>
-   <p class="pista">Datos de ejemplo.</p></div></div></section>`;
+   ${r.rec ? `<p style="margin-top:14px">La lista de espera ya llenó ${r.rec} horas canceladas: <b>S/ ${n(r.ganado)}</b>.</p>` : ''}<p class="pista">Datos de ejemplo.</p></div></div></section>`;
 }
 function editor() {
   const e = G.ed, l = e.f ? libres(e.f, e.s, e.d, e.id) : {}, dias = abiertos(18).filter((f) => hayLibres(f, e.s, e.d, e.id));
@@ -901,7 +936,7 @@ function ajustes() {
    <div><label for="aT">Tipo de clínica</label><select class="in" id="aT">${Object.entries(TIPOS).map(([k, t]) => `<option value="${k}" ${k === S.tipo ? 'selected' : ''}>${t.txt}</option>`).join('')}</select></div></div>
    <label>Color</label><div class="cols">${Object.entries(COLORES).map(([k, v]) => `<button data-a="aColor" data-x="${k}" aria-label="${k}" aria-pressed="${k === S.color}" style="background:${v[0]}"></button>`).join('')}</div>
    <label style="margin:26px 0 10px">Doctores</label>${equipo().map((d) => `<div class="dr"><label class="ft">${cara(d.id)}<span>Cambiar foto</span><input type="file" accept="image/*" data-ft="${d.id}" id="aF-${d.id}" aria-label="Cambiar la foto de ${esc(d.n)}"></label><div><input class="in" id="aD-${d.id}" data-dn="${d.id}" maxlength="40" autocomplete="off" value="${esc(d.n)}" aria-label="Nombre del doctor"><div class="ds" role="group" aria-label="Días que atiende ${esc(d.n)}">${[1, 2, 3, 4, 5, 6].map((i) => `<button class="op" data-a="aDia" data-x="${d.id}|${i}" aria-pressed="${d.dias.includes(i)}" aria-label="${DIAS[i]}">${DIAS[i].slice(0, 3)}</button>`).join('')}</div></div></div>`).join('')}
-   <label style="margin:26px 0 4px">Protección contra faltas</label><div class="tres"><label for="aLim">Citas activas por número<select class="in" id="aLim">${[1, 2, 3, 4].map((n) => `<option ${n === S.regla.limite ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label for="aDes">Pedir adelanto desde<select class="in" id="aDes">${[[1, '1 falta'], [2, '2 faltas'], [3, '3 faltas'], [0, 'Nunca']].map(([n, x]) => `<option value="${n}" ${n === S.regla.desde ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label for="aMon">Adelanto en soles<input class="in" id="aMon" inputmode="numeric" maxlength="3" value="${S.regla.monto}"></label></div>
+   <label style="margin:26px 0 4px">Protección contra faltas</label><div class="tres"><label for="aLim">Citas activas por número<select class="in" id="aLim">${[1, 2, 3, 4].map((n) => `<option ${n === S.regla.limite ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label for="aDes">Pedir adelanto desde<select class="in" id="aDes">${[[1, '1 falta'], [2, '2 faltas'], [3, '3 faltas'], [0, 'Nunca']].map(([n, x]) => `<option value="${n}" ${n === S.regla.desde ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label for="aMon">Adelanto en soles<input class="in" id="aMon" inputmode="numeric" maxlength="3" value="${S.regla.monto}"></label></div><div class="sv" style="grid-template-columns:minmax(0,1fr) 58px;margin-top:12px"><span style="grid-column:auto"><b>Liberar la hora si no confirma</b><small>Se ofrece sola a la lista de espera</small></span><button class="sw" role="switch" aria-checked="${!!S.regla.libera}" aria-label="Liberar la hora si no confirma" data-a="gLiberaSola"></button></div>
    <label style="margin:26px 0 10px">Servicios que se pueden reservar</label>${servicios().map((s) => `<div class="sv"><span><b>${esc(s.n)}</b><small>${esc(s.d.map((d) => doc(d).n).join(' y '))}</small></span><label class="pre">S/<input class="in" id="aP-${s.id}" data-p="${s.id}" inputmode="numeric" maxlength="4" value="${s.p}" aria-label="Precio de ${esc(s.n)}"></label><button class="op ade" data-a="aAd" data-x="${s.id}" aria-pressed="${s.ad}" aria-label="Pedir adelanto en ${esc(s.n)}">Adelanto</button><button class="sw" role="switch" aria-checked="${s.on}" aria-label="${esc(s.n)}" data-a="aOn" data-x="${s.id}"></button></div>`).join('')}</section>`;
 }
 function enlazar() {
@@ -946,6 +981,29 @@ function preparaDoc() {
   if (!D.d) D.d = (eq.find((d) => atiende(d.id, primerDia())) || eq[0]).id;
   if (!D.f) { const dias = abiertos(18).filter((f) => atiende(D.d, f)); D.f = dias.find((f) => todas(f).some((c) => c.d === D.d && (espera1(c) || (c.e === 'llego' && c.at === 'dentro')))) || dias[0] || hoy(); }
 }
+/* Qué tan ocupado está un día: citas, minutos tomados y los ratos libres de 20 minutos o más. */
+function ocupa(d, f) {
+  const cs = todas(f).filter((c) => c.d === d && c.e !== 'cancelada' && c.e !== 'avisado'), total = turnos(f).reduce((x, [a, b]) => x + b - a, 0), usa = cs.reduce((x, c) => x + serv(c.s).dur, 0), huecos = [];
+  turnos(f).forEach(([a, b]) => { let m = f === hoy() ? Math.max(a, Math.ceil(ahora() / 10) * 10) : a; [...cs.filter((c) => c.m >= a && c.m < b), { m: b }].forEach((c) => { if (c.m - m >= 20) huecos.push([m, c.m]); m = Math.max(m, c.s ? c.m + serv(c.s).dur : 0); }); });
+  return { cs, p: total ? usa / total : 0, huecos };
+}
+const nivel = (o, f) => (!o.cs.length ? 0 : (f > hoy() && !o.huecos.length) || o.p >= .85 ? 100 : o.p >= .55 ? 45 : o.p >= .3 ? 26 : 12);
+function miMes() {
+  const [a, m] = D.mes.split('-').map(Number), fin = new Date(a, m, 0).getDate(), hoyM = hoy().slice(0, 7), otro = (n) => { const x = new Date(a, m - 1 + n, 1); return `${x.getFullYear()}-${p2(x.getMonth() + 1)}`; };
+  if (!D.cal || D.cal.slice(0, 7) !== D.mes) { const van = Array.from({ length: fin }, (_, i) => `${D.mes}-${p2(i + 1)}`).filter((f) => atiende(D.d, f)); D.cal = van.find((f) => f > hoy()) || van.at(-1) || `${D.mes}-01`; }
+  let h = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb'].map((d) => `<span>${d}</span>`).join(''); const w = (dia(`${D.mes}-01`).getDay() + 6) % 7; if (w < 6) h += '<i></i>'.repeat(w);
+  for (let i = 1; i <= fin; i++) {
+    const f = `${D.mes}-${p2(i)}`; if (!dia(f).getDay()) continue;
+    if (cerrado(f)) h += `<i>${i}<small>Feriado</small></i>`; else if (bloqueado(D.d, f)) h += `<i>${i}<small>Cerrado</small></i>`; else if (!atiende(D.d, f)) h += `<i>${i}</i>`;
+    else { const o = ocupa(D.d, f), n = nivel(o, f), tx = f >= hoy() && n === 100 ? 'Lleno' : !o.cs.length ? 'Libre' : `${o.cs.length} ${o.cs.length === 1 ? 'cita' : 'citas'}`; h += `<button data-a="mCal" data-x="${f}" aria-pressed="${f === D.cal}" class="${n === 100 ? 'osc' : ''}${f < hoy() ? ' ayer' : ''}" style="--o:${n}%" aria-label="${largo(f)}, ${tx}"><span${f === hoy() ? ' class="hoy"' : ''}>${i}</span><small>${tx}</small></button>`; }
+  }
+  const f = D.cal, si = atiende(D.d, f), o = ocupa(D.d, f), n = o.cs.length, libre = o.huecos.reduce((x, [p, q]) => x + q - p, 0), hh = libre / 60 | 0, hr = hh ? `${hh} ${hh === 1 ? 'hora' : 'horas'}${libre % 60 >= 30 ? ' y media' : ''}` : `${libre} minutos`;
+  const filas = [...o.cs.map((c) => [c.m, `<div class="paso1"><time>${h12(c.m)}</time><div><b>${esc(c.n)}</b><small>${esc(serv(c.s).n)}</small></div><em>${f < hoy() && c.e === 'llego' ? 'Se atendió' : estado(c)}</em></div>`]), ...(f < hoy() ? [] : o.huecos.map(([p, q]) => [p, `<div class="paso1 hueco"><time>Libre de ${h12(p)} a ${h12(q)}</time></div>`]))].sort((x, y) => x[0] - y[0]);
+  return `<div class="mes"><h1>${fmt(`${D.mes}-01`, { month: 'long' })} ${a}</h1><span style="display:flex"><button class="ico" data-a="mMes" data-x="${otro(-1)}" aria-label="Mes anterior" ${D.mes <= hoyM ? 'disabled' : ''}>${FLECHA}</button><button class="ico" data-a="mMes" data-x="${otro(1)}" aria-label="Mes siguiente" style="transform:scaleX(-1)" ${a * 12 + m - (+hoyM.slice(0, 4) * 12 + +hoyM.slice(5)) >= 2 ? 'disabled' : ''}>${FLECHA}</button></span></div>
+   <div class="cal">${h}</div><p class="escala">Libre ${[0, 12, 26, 45, 100].map((x) => `<u style="--o:${x}%${x ? '' : ';box-shadow:inset 0 0 0 1px var(--line)'}"></u>`).join('')} Lleno</p>
+   ${si ? `<h2 class="eldia">${f === hoy() ? 'Hoy, ' : f === mas(hoy(), 1) ? 'Mañana, ' : ''}${largo(f)}</h2><p>${n ? `<b>${n} ${n === 1 ? 'cita' : 'citas'}</b>${f < hoy() ? '' : libre >= 20 ? `. Tienes <b>${hr}</b> ${hr === '1 hora' ? 'libre' : 'libres'}` : f === hoy() ? '. Ya no quedan horas libres hoy' : '. No tienes horas libres'}.` : f < hoy() ? 'No tuviste citas.' : 'Todo el día libre.'}</p>${filas.map((x) => x[1]).join('')}` : ''}`;
+}
+const FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg>';
 const cuantos = (n) => `${n} ${n === 1 ? 'paciente' : 'pacientes'}`;
 const textoTarde = (c, min) => `Disculpa, la consulta va con *${min} minutos* de retraso. Tu cita de las ${h12(c.m)} será cerca de las *${h12(c.m + min)}*`;
 function pintaDoc(entra) {
@@ -955,13 +1013,14 @@ function pintaDoc(entra) {
   const fila = (c, ya) => `<div class="paso1${ya ? ' ya' : ''}"><time>${hora(c)}</time><div><b>${esc(c.n)}</b><small>${esc(serv(c.s).n)}</small></div><em${c.at === 'sala' ? ' class="si"' : ''}>${ya && c.e === 'llego' ? 'Se atendió' : estado(c)}</em></div>`;
   const parte = (t, cs, ya) => (cs.length ? `<h2>${t}</h2>${cs.map((c) => fila(c, ya)).join('')}` : '');
   const llego = a && a.at === 'sala', vino = g.ya.filter((c) => c.e === 'llego').length, falto = g.ya.filter((c) => c.e === 'falto').length;
-  $('md').innerHTML = `<header>${cara(d.id)}<div><select id="mDoc" aria-label="Doctor">${equipo().map((x) => `<option value="${x.id}" ${x.id === d.id ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select><small>${largo(D.f)}</small></div></header>
-   <div id="mlista">${g.tarde ? `<div class="tarde"><p><b>Vas ${g.tarde} minutos tarde</b>${cuantos(g.todos.filter((c) => c.tar && c.tel).length)} ya lo ${g.todos.filter((c) => c.tar && c.tel).length === 1 ? 'sabe' : 'saben'}</p><button data-a="mTiempo">Ya voy a tiempo</button></div>` : ''}
+  $('md').innerHTML = `<header>${cara(d.id)}<div><select id="mDoc" aria-label="Doctor">${equipo().map((x) => `<option value="${x.id}" ${x.id === d.id ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select><small>${D.mes ? esc(diasTxt(D.d)) : largo(D.f)}</small></div></header>
+   <nav><button data-a="mVer" data-x="" aria-pressed="${!D.mes}">Mi día</button><button data-a="mVer" data-x="1" aria-pressed="${!!D.mes}">Mi mes</button></nav>
+   <div id="mlista">${D.mes ? miMes() : `${g.tarde ? `<div class="tarde"><p><b>Vas ${g.tarde} minutos tarde</b>${cuantos(g.todos.filter((c) => c.tar && c.tel).length)} ya lo ${g.todos.filter((c) => c.tar && c.tel).length === 1 ? 'sabe' : 'saben'}</p><button data-a="mTiempo">Ya voy a tiempo</button></div>` : ''}
    ${a ? `<div class="turno"><span>${g.dentro ? 'En consulta' : llego ? 'Sigue, ya está en sala' : 'Sigue, aún no llega'}</span><h1>${esc(a.n)}</h1><p>${h12(a.m)}${a.tar && !g.dentro ? `, ahora ${h12(a.m + a.tar)}` : ''}, ${esc(serv(a.s).n)}</p>${a.dijo ? `<q>${esc(a.dijo)}</q>` : ''}${g.dentro ? `<button data-a="mListo" data-x="${a.id}">Terminé la consulta</button>` : llego ? `<button data-a="mPasa" data-x="${a.id}">Que pase</button>` : `<button class="claro" data-a="mFalto" data-x="${a.id}">No vino</button>`}</div>`
     : g.cs.length ? `<div class="turno"><h1>Terminaste el día</h1><p>Atendiste a ${cuantos(vino)}${falto ? `. ${falto} no ${falto === 1 ? 'vino' : 'vinieron'}` : ''}.</p></div>` : '<p class="vacio">No tienes citas este día. Cuando alguien reserve contigo, aparecerá aquí.</p>'}
-   ${parte(a && a.m < 780 ? 'En la mañana' : 'Después', resto.filter((c) => c.m < 780))}${parte('En la tarde', resto.filter((c) => c.m >= 780))}${parte('Ya pasaron', g.ya, true)}</div>
-   ${g.todos.length ? `<footer><button class="sec" data-a="mHoja">${g.tarde ? 'Cambiar el retraso' : 'Voy tarde'}</button></footer>` : ''}`;
-  $('mlista').scrollTop = y; $('mDoc').onchange = (e) => { D = { d: e.target.value }; pintaDoc(); $('mlista').scrollTop = 0; };
+   ${parte(a && a.m < 780 ? 'En la mañana' : 'Después', resto.filter((c) => c.m < 780))}${parte('En la tarde', resto.filter((c) => c.m >= 780))}${parte('Ya pasaron', g.ya, true)}`}</div>
+   ${g.todos.length && !D.mes ? `<footer><button class="sec" data-a="mHoja">${g.tarde ? 'Cambiar el retraso' : 'Voy tarde'}</button></footer>` : ''}`;
+  $('mlista').scrollTop = y; $('mDoc').onchange = (e) => { D = { d: e.target.value, mes: D.mes && hoy().slice(0, 7) }; pintaDoc(); $('mlista').scrollTop = 0; };
   if (!g.todos.length) D.hoja = false;
   const h = $('hoja'), van = D.todo ? g.todos : g.turno, con = van.filter((c) => c.tel).length, dos = g.todos.length > g.turno.length;
   h.hidden = !D.hoja; $('md').inert = !!D.hoja; h.classList.toggle('entra', !!entra);
@@ -976,8 +1035,8 @@ function pintaDoc(entra) {
 }
 /* En la demostración los pacientes van llegando solos; en el sistema real lo marca recepción. */
 function llegan() {
-  clearTimeout(tLlega); const v = vuelta, g = grupos(); if (D.hoja || g.sala.length || !g.vienen.length) return;
-  tLlega = setTimeout(() => { if (v !== vuelta || document.body.dataset.v !== 'doc' || D.hoja) return; const c = grupos().vienen[0]; if (c) editar(c.id, { e: 'llego', at: 'sala', sin: false }); }, g.dentro ? 3200 : 2200);
+  clearTimeout(tLlega); const v = vuelta, g = grupos(); if (D.hoja || D.mes || g.sala.length || !g.vienen.length) return;
+  tLlega = setTimeout(() => { if (v !== vuelta || document.body.dataset.v !== 'doc' || D.hoja || D.mes) return; const c = grupos().vienen[0]; if (c) editar(c.id, { e: 'llego', at: 'sala', sin: false }); }, g.dentro ? 3200 : 2200);
 }
 function avisaTarde(min) {
   const g = grupos(), van = min ? (D.todo ? g.todos : g.turno) : g.todos.filter((c) => c.tar), otros = min ? g.todos.filter((c) => !van.includes(c) && c.tar) : [], mia = van.find((c) => c.tel === TEL), con = van.filter((c) => c.tel).length;
@@ -1019,10 +1078,12 @@ const H = {
   gBloq: (x) => { const [d, f] = x.split('|'); G.bl = { d, f }; G.sel = null; G.modo = 'bloquear'; pintaPanel(); }, gBloqSi: () => bloquear(),
   gDesbloq: (x) => { const [d, f] = x.split('|'); S.bloq = S.bloq.filter((y) => y !== x); todas(f).filter((c) => c.d === d && c.e === 'avisado').forEach((c) => editar(c.id, { e: 'pendiente' })); guardar(); pintaPanel(); aviso('Día desbloqueado', 'Ya se puede reservar otra vez'); },
   mHoja: () => { D.hoja = !D.hoja; if (D.hoja) { const g = grupos(); D.min = g.tarde || 20; D.todo = !g.turno.some((c) => c.tel === TEL) && g.todos.some((c) => c.tel === TEL); } pintaDoc(D.hoja); },
+  mVer: (x) => { D.mes = x ? hoy().slice(0, 7) : ''; D.cal = ''; if (x && !abiertos(18).some((f) => f > hoy() && f.startsWith(D.mes) && atiende(D.d, f))) D.mes = mas(hoy().slice(0, 7) + '-28', 7).slice(0, 7); pintaDoc(); $('mlista').scrollTop = 0; }, mMes: (x) => { D.mes = x; pintaDoc(); }, mCal: (x) => { D.cal = x; pintaDoc(); },
   mMin: (x) => { D.min = +x; pintaDoc(); }, mTodo: (x) => { D.todo = !!x; pintaDoc(); }, mAvisa: () => avisaTarde(D.min), mTiempo: () => avisaTarde(0),
   mPasa: (x) => { editar(x, { at: 'dentro' }); const c = buscar(x); if (c.tel === TEL) responde('Ya puedes pasar. Te están esperando.', {}, 700); $('mlista').scrollTop = 0; }, mListo: (x) => { editar(x, { at: 'listo', tar: 0 }); $('mlista').scrollTop = 0; },
   mFalto: (x) => { editar(x, { e: 'falto', sin: false, tar: 0 }); const c = buscar(x); aviso('No vino', `${c.n}, ${h12(c.m)}`); if (c.tel === TEL) responde('Te esperamos y no pudiste venir. ¿Quieres elegir otra hora?', { bot: [enlace({ s: c.s })] }, 800); },
   gIr: (x) => { G.tab = 'agenda'; G.doc = null; H.gDia(x); }, gOtraHora: (x) => { const c = buscar(x); G.tab = 'agenda'; G.doc = null; G.filtro = ''; G.sel = null; abrirEditor(null); Object.assign(G.ed, { n: c.n, tel: c.tel, s: c.s, d: c.d }); ajustaEd(); if (G.ed.f) { G.f = G.ed.f; pintaPanel(); } },
+  gRecupera: () => recupera(), gLiberaSola: () => { S.regla = { ...S.regla, libera: !S.regla.libera }; guardar(); pintaPanel(); }, gAdel: () => { S.regla = { ...S.regla, desde: S.regla.desde ? 0 : 2 }; guardar(); pintaPanel(); },
   gOfrece: (x) => ofrecer(...x.split('|')), gVer: (x) => verCita(buscar(x)), gReprog: (x) => { const c = buscar(x); verCita(c); G.sel = x; abrirEditor(c); },
   gLibera: (x) => { G.sel = x; H.gEstado('cancelada'); verCita(buscar(x)); G.sel = x; pintaPanel(); }, gQuita: (x) => { S.fuera.push(x); guardar(); pintaPanel(); },
   gPago: (x) => { const c = buscar(x); editar(x, { ad: { ...c.ad, e: 'pagado' } }); pintaPanel(); aviso('Adelanto recibido', `${c.n}, S/ ${c.ad.m}`); if (c.tel === TEL) responde(`La clínica recibió tu adelanto de *S/ ${c.ad.m}*. Se descontará del total.`, {}, 800); },
@@ -1041,7 +1102,7 @@ new ResizeObserver(() => { if ($('panel').clientWidth && amplio() !== eraAmplio)
 let eraChica = chica();
 addEventListener('resize', () => { if (chica() !== eraChica) { eraChica = chica(); vista(document.body.dataset.v === 'doc' ? 'doc' : eraChica ? 'cel' : 'juntos'); } });
 marca(); iniciarChat(); document.body.dataset.v = 'juntos'; vista(location.hash === '#clinica' ? 'panel' : location.hash === '#doctor' ? 'doc' : location.hash === '#paciente' ? 'cel' : 'juntos'); pintaPanel(); alDia();
-if (location.hash === '#prueba') window.__t = { grupos, get D() { return D; }, misFaltas, misCitas, medir, porResolver, listaEspera, bloqueado, faltas, doc, atiende, serv, equipo, entiende, libres, todas, abiertos, buscar, hoy, mas, get S() { return S; }, get chat() { return chat; } };
+if (location.hash === '#prueba') window.__t = { grupos, ocupa, semana7, get D() { return D; }, misFaltas, misCitas, medir, porResolver, listaEspera, bloqueado, faltas, doc, atiende, serv, equipo, entiende, libres, todas, abiertos, buscar, hoy, mas, get S() { return S; }, get chat() { return chat; } };
 }
 </script>
 </body>
