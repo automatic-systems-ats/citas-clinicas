@@ -64,7 +64,9 @@ button.fecha{color:var(--c);font-weight:600;padding:0 16px;min-height:44px;borde
 .puntos i:nth-child(2){animation-delay:.15s}.puntos i:nth-child(3){animation-delay:.3s}
 #ejemplos{flex:none;display:flex;gap:8px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}
 #ejemplos button{flex:none;background:#fff;border:1px solid #d6d0c7;border-radius:22px;padding:0 15px;min-height:44px;font-size:14.5px}
-.grabar #ejemplos{display:none}
+.grabar #ejemplos,.grabar #probar{display:none}
+#probar{flex:none;display:flex;align-items:center;gap:2px;padding:6px 12px 0;font-size:13.5px;color:#54504a;overflow-x:auto;scrollbar-width:none;white-space:nowrap}#probar button{min-height:44px;padding:0 8px;color:#54504a}#probar [aria-pressed=true]{color:#1d1b18;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.caro{display:flex!important;align-items:center;gap:16px;margin:12px 0 0!important;padding:12px 0 0}.caro span{flex:1}.caro b{display:block;font-weight:600}.caro small{display:block;font-weight:400}.caro .in{width:150px;flex:none}.salvo{margin-top:8px}
 #pie{flex:none;display:flex;gap:8px;padding:6px 10px 16px}
 #campo{flex:1;height:46px;border:0;border-radius:23px;background:#fff;padding:0 17px;font-size:16px}
 #campo:focus{outline:2px solid #04725c;outline-offset:0}
@@ -75,7 +77,13 @@ button.fecha{color:var(--c);font-weight:600;padding:0 16px;min-height:44px;borde
 .abierta #web{transform:none;visibility:visible;transition:transform .5s var(--out)}
 #web header{flex:none;display:flex;align-items:center;gap:10px;padding:18px 12px 12px 18px;background:var(--c);color:#fff}
 #web header .logo{background:#fff;color:var(--c);width:36px;height:36px}
-#web header b{flex:1;font-weight:600}
+#web header b{flex:1;min-width:0;line-height:1.2;font-weight:600}
+#bSofia{flex:none;display:flex;justify-content:center;gap:7px;align-items:center;min-height:52px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--c) 7%,#fff);font-size:16px;color:var(--ink)}#bSofia b{color:var(--c);font-weight:600;text-decoration:underline;text-underline-offset:3px}#bSofia[hidden],#sofi[hidden]{display:none}
+#sofi{position:absolute;inset:0;z-index:5;background:rgb(12 15 28/.5);display:flex;flex-direction:column;justify-content:flex-end}#sofi>div{display:flex;flex-direction:column;height:78%;background:#fff;border-radius:16px 16px 0 0;overflow:hidden;animation:hoja .32s var(--out) both}
+#web #sofi header{background:#fff;color:var(--ink);padding:12px 8px 10px 18px;border-bottom:1px solid var(--line)}#sofi header>div{flex:1}#web #sofi header b{display:block;font-size:19px}#sofi header small{font-size:14px;color:var(--ink2)}
+#sMsjs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:16px 18px;overscroll-behavior:contain}#sMsjs p{max-width:88%;align-self:flex-start;background:#eef1fa;border-radius:4px 14px 14px;padding:10px 13px;font-size:16px;line-height:1.4;white-space:pre-line;overflow-wrap:anywhere}#sMsjs p.yo{align-self:flex-end;background:var(--c);color:#fff;border-radius:14px 4px 14px 14px}
+#sMsjs .ir{align-self:stretch;min-height:50px;border-radius:10px;background:var(--c);color:#fff;font-weight:600;font-size:16px}#sMsjs .ej{align-self:flex-start;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:#fff;font-size:15px;text-align:left}
+#sPie{flex:none;display:flex;gap:8px;padding:10px 14px 16px;border-top:1px solid var(--line)}#sCampo{flex:1;min-width:0;height:48px;border:1px solid #8b93ab;border-radius:24px;padding:0 17px;font-size:16px;background:#fff}#sPie button{flex:none;width:48px;height:48px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}#sPie svg{width:21px;height:21px}
 .ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.ico svg{width:22px;height:22px}
 #paso{flex:1;overflow-y:auto;scrollbar-width:none;padding:22px 18px 18px;overscroll-behavior:contain}
 #paso h1{font-size:27px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
@@ -108,6 +116,7 @@ button.fecha{color:var(--c);font-weight:600;padding:0 16px;min-height:44px;borde
 .resumen span{display:block;margin-top:5px;color:#38415f}
 label{display:block;font-weight:600;font-size:15px;margin-top:18px}
 .in{display:block;width:100%;height:50px;border:1.5px solid #a9b1cb;border-radius:8px;background:#fff;padding:0 13px;margin-top:6px;font-size:16px;font-weight:400}
+textarea.in{height:auto;min-height:190px;padding:11px 13px;line-height:1.5;resize:vertical;font-family:inherit}
 .in:focus{outline:3px solid var(--cs);border-color:var(--c)}
 .err{color:var(--mal);font-size:14.5px;font-weight:500;margin-top:7px}
 .fin{position:absolute;inset:0;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;animation:sube .4s var(--out) both}
@@ -313,12 +322,18 @@ label small{font-weight:400;color:var(--ink2);font-size:14px}
   <div id="wa">
    <header><span class="logo" data-logo></span><button data-a="salirGrabar"><b data-nombre></b><small id="linea">en línea</small></button></header>
    <div id="chat" aria-live="polite"></div>
+   <div id="probar" role="group" aria-label="Probar como"></div>
    <div id="ejemplos"></div>
    <form id="pie"><input id="campo" autocomplete="off" placeholder="Mensaje" aria-label="Escribe un mensaje" maxlength="300"><button aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z"/></svg></button></form>
   </div>
   <div id="web" inert>
    <header><span class="logo" data-logo></span><b data-nombre></b><button class="ico" data-a="cerrarWeb" aria-label="Volver al chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-   <div id="paso"></div><div class="abajo" id="abajo"></div>
+   <div id="paso"></div><button id="bSofia" data-a="sofiaWeb" hidden><span>¿Tienes una duda?</span><b>Pregúntale a Sofía</b></button><div class="abajo" id="abajo"></div>
+   <div id="sofi" hidden><div role="dialog" aria-label="Sofía, asistente virtual">
+    <header><div><b>Sofía</b><small>Asistente virtual de la clínica</small></div><button class="ico" data-a="sofiaCierra" aria-label="Cerrar a Sofía"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div id="sMsjs" aria-live="polite"></div>
+    <form id="sPie"><input id="sCampo" autocomplete="off" placeholder="Escribe tu duda" aria-label="Escribe tu duda a Sofía" maxlength="300"><button aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21.5 12 3 3.5v6.6L15 12 3 13.9z"/></svg></button></form>
+   </div></div>
   </div>
  </section>
  <section id="panel" aria-label="Panel de la clínica">
@@ -386,9 +401,9 @@ const TEL = '555 010 234'; /* número de la paciente de ejemplo */
 
 /* ───────── Guardado (solo en este navegador) ───────── */
 const LLAVE = 'citas-clinica-demo-2';
-const nuevo = () => ({ tipo: 'general', nombre: '', color: 'azul', serv: {}, doc: {}, citas: [], cambios: {}, regla: { limite: 2, desde: 2, monto: 20, libera: false }, volver: null, bloq: [], espera: [], fuera: [], dni: {} });
+const nuevo = () => ({ tipo: 'general', nombre: '', color: 'azul', serv: {}, doc: {}, citas: [], cambios: {}, v: 10, quien: 'cumplido', regla: { limite: 2, desde: 2, monto: 20, libera: true, caro: 80 }, saber: {}, volver: null, bloq: [], espera: [], fuera: [], dni: {} });
 let S = nuevo();
-const leer = () => { try { let x = JSON.parse(localStorage.getItem(LLAVE)); if (!x) { const v = JSON.parse(localStorage.getItem('citas-clinica-demo-1')); if (v) x = { tipo: v.tipo, nombre: v.nombre, color: v.color, serv: v.serv }; } if (x && TIPOS[x.tipo]) S = { ...nuevo(), ...x }; } catch { /* sin guardado */ } };
+const leer = () => { try { let x = JSON.parse(localStorage.getItem(LLAVE)); if (!x) { const v = JSON.parse(localStorage.getItem('citas-clinica-demo-1')); if (v) x = { tipo: v.tipo, nombre: v.nombre, color: v.color, serv: v.serv }; } if (x && TIPOS[x.tipo]) { const n = nuevo(); S = { ...n, ...x, v: 10, regla: { ...n.regla, ...x.regla, ...(x.v === 10 ? {} : { libera: true }) } }; } } catch { /* sin guardado */ } };
 const guardar = () => { refrescaDoc(); try { localStorage.setItem(LLAVE, JSON.stringify(S)); } catch { /* sin guardado */ } };
 leer();
 const T = () => TIPOS[S.tipo];
@@ -440,14 +455,19 @@ const todas = (f) => {
 const buscar = (id) => S.citas.find((c) => c.id === id) || (S.cambios[id]?.orig ? { ...S.cambios[id].orig, ...S.cambios[id], id } : citasDe(id.slice(1, 11)).find((c) => c.id === id));
 const viva = (c) => ['pendiente', 'confirmada', 'avisado'].includes(c.e);
 /* Faltas de un número: las marcadas como «No vino». Las de los pacientes de ejemplo salen de su propio teléfono. */
-const faltas = (c) => S.citas.filter((x) => x.tel && x.tel === c.tel && x.e === 'falto').length + (c.o != null ? (num(c.tel) % 9 ? 0 : 1) + (c.e === 'falto' ? 1 : 0) : 0);
+const faltas = (c) => (c.tel === TEL && S.quien === 'fallo' ? 2 : 0) + S.citas.filter((x) => x.tel && x.tel === c.tel && x.e === 'falto').length + (c.o != null ? (num(c.tel) % 9 ? 0 : 1) + (c.e === 'falto' ? 1 : 0) : 0);
 const misFaltas = () => faltas({ tel: TEL });
+/* Cuántas veces vino antes. Con las faltas decide la confianza: nuevo, cumplido o ya falló. */
+const vino = (c) => (c.tel === TEL ? { nuevo: 0, cumplido: 3, fallo: 1 }[S.quien] + S.citas.filter((x) => x.tel === TEL && x.e === 'llego').length : c.o == null ? 0 : num(c.tel + 'v') % 4 ? num(c.tel + 'v') % 6 + 1 : 0);
+const historial = (c) => { const f = faltas(c), v = vino(c); return f ? `<b class="rojo">${f} ${f === 1 ? 'falta' : 'faltas'}</b>${v ? `, vino ${v} ${v === 1 ? 'vez' : 'veces'}` : ''}` : v ? `Vino ${v} ${v === 1 ? 'vez' : 'veces'}, sin faltas` : 'Paciente nuevo'; };
 const misCitas = () => S.citas.filter((c) => c.t === S.tipo && c.tel === TEL && viva(c) && c.f >= hoy());
-const pideAdelanto = (sid) => serv(sid).ad || (S.regla.desde > 0 && misFaltas() >= S.regla.desde);
+/* Por qué se pide adelanto. Quien ya cumplió reserva sin pagar antes. */
+const motivo = (sid) => (serv(sid).ad ? 'serv' : S.regla.desde > 0 && misFaltas() >= S.regla.desde ? 'faltas' : S.regla.caro > 0 && !vino({ tel: TEL }) && serv(sid).p >= S.regla.caro ? 'nuevo' : '');
+const pideAdelanto = (sid) => !!motivo(sid);
 /* Cancelar en un solo lugar: libera la hora y decide qué pasa con el adelanto. */
 function cancela(id, porClinica) {
   const c = buscar(id), horas = (dia(c.f) - dia(hoy())) / 36e5 + (c.m - ahora()) / 60, x = { e: 'cancelada', sin: false };
-  if (c.ad && c.ad.e !== 'devuelto') x.ad = { ...c.ad, e: porClinica || horas >= 24 ? 'devolver' : 'retenido' };
+  if (c.ad && !['devuelto', 'noLlego'].includes(c.ad.e)) x.ad = { ...c.ad, e: porClinica || horas >= 24 ? 'devolver' : 'retenido' };
   editar(id, x); return x.ad?.e;
 }
 /* Lista de espera: personas de ejemplo más las que se anotan en la demostración. */
@@ -519,6 +539,7 @@ const abajoChat = () => $('chat').scrollTo({ top: 1e6, behavior: quieto ? 'auto'
 const unPunto = (t) => String(t).replace(/(\.\u00a0m\.\*?)\./g, '$1');
 const negrita = (t) => esc(unPunto(t)).replace(/\*([^*]+)\*/g, '<strong>$1</strong>');
 function burbuja(txt, { yo, antes = '', bot = [], pie = '' } = {}) {
+  IA.h.push({ yo: !!yo, t: txt });
   const m = document.createElement('div'); m.className = 'msj' + (yo ? ' yo' : '');
   m.innerHTML = `${antes}<p>${yo ? esc(txt) : negrita(txt)}<time>${new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false })}</time></p>` + (pie || bot.some((b) => b.i) ? `<p class="pie">${esc(pie || 'Enlace personal, vence en 30 minutos')}</p>` : '') + bot.map((b, i) => `<button data-b="${i}">${b.i || ''}${esc(b.t)}</button>`).join('');
   bot.forEach((b, i) => { m.querySelector(`[data-b="${i}"]`).onclick = () => { if (!b.queda) m.querySelectorAll('button').forEach((x) => (x.disabled = true)); b.f(); }; });
@@ -531,7 +552,7 @@ async function responde(txt, op, ms = 1100) {
   $('chat').append(d); $('linea').textContent = 'escribiendo…'; abajoChat();
   await espera(ms); d.remove();
   if (v !== vuelta) return null;
-  $('linea').textContent = 'en línea'; return burbuja(txt, op);
+  $('linea').textContent = enLinea(); return burbuja(txt, op);
 }
 /* El enlace es de un solo número y vence: reenviarlo no sirve para separar citas en cadena. */
 const enlace = (x = {}) => { const nace = Date.now(); return { t: 'Elegir día y hora', i: I.sale, queda: true, f: () => (Date.now() - nace > 18e5 ? responde('Ese enlace ya venció. Aquí tienes uno nuevo:', { bot: [enlace(x)] }, 600) : abrirWeb(x)) }; };
@@ -539,12 +560,105 @@ const quitaPildora = () => $('chat').querySelectorAll('button.fecha').forEach((b
 function pildora(txt, f) { quitaPildora(); const b = document.createElement('button'); b.className = 'fecha'; b.textContent = txt; b.onclick = () => { b.remove(); f(); }; $('chat').append(b); abajoChat(); }
 const avisaAdelanto = (e) => (e === 'devolver' ? ` La clínica te devolverá tu adelanto de S/ ${S.regla.monto}.` : e === 'retenido' ? ' Como falta menos de 24 horas, el adelanto no se devuelve.' : '');
 const cuando = (q) => [q.f ? (q.f === hoy() || q.f === mas(hoy(), 1) ? corto(q.f) : 'el ' + fmt(q.f, { weekday: 'long' }) + ' ' + dia(q.f).getDate()) : '', q.m ? 'a las ' + h12(q.m) : q.fr ? (q.fr === 'm' ? 'en la mañana' : 'en la tarde') : ''].filter(Boolean).join(' ');
+/* ───────── Sofía: contesta Claude por medio del servidor local. Sin servidor o sin clave, siguen las reglas de siempre. ───────── */
+const IA = { ok: false, h: [], n: 0 };
+const enLinea = () => (IA.ok ? 'Sofía, asistente virtual' : 'en línea');
+const SABER = {
+  general: 'Pagos: efectivo, tarjeta, Yape y Plin.\nSeguros: por ahora solo atención particular. Damos boleta o factura para pedir reembolso a tu seguro.\nEstacionamiento: gratis, 6 espacios.\nLlegar 10 minutos antes con DNI.\nNiños: deben venir con un adulto.\nPapanicolaou: no tener la regla ese día y evitar relaciones y óvulos las 48 horas previas.\nResultados de análisis: se recogen en recepción o se envían por correo.\nLa consulta no incluye exámenes ni medicinas.',
+  dental: 'Pagos: efectivo, tarjeta, Yape y Plin.\nSeguros: por ahora solo atención particular. Damos boleta o factura para pedir reembolso a tu seguro.\nEstacionamiento: gratis, 6 espacios.\nLlegar 10 minutos antes con DNI.\nNiños: atendemos desde los 3 años, con un adulto.\nOrtodoncia e implantes: el precio publicado es de la consulta; el tratamiento se cotiza después de evaluar.\nLa limpieza dura unos 40 minutos.',
+};
+const saber = () => S.saber?.[S.tipo] ?? SABER[S.tipo];
+const h24 = (m) => `${p2(m / 60 | 0)}:${p2(m % 60)}`;
+function clinicaParaSofia() {
+  const dias = abiertos(6);
+  return { nombre: nombre(), direccion: DIRECCION, horario: 'Lunes a viernes de 8:00 a 13:00 y de 15:00 a 19:00. Sábados de 8:00 a 13:00. Domingos y feriados cerrado.',
+    hoy: hoy(), ahora: h24(ahora()), calendario: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => mas(hoy(), i)).map((f) => `${f} ${DIAS[dia(f).getDay()]}${cerrado(f) ? ' (cerrado)' : ''}`),
+    paciente: PACIENTE.split(' ')[0], ya_te_presentaste: true,
+    servicios: servicios().map((s) => ({ id: s.id, nombre: s.n, precio: s.p, minutos: s.dur, se_reserva: s.on, pide_adelanto: pideAdelanto(s.id), doctores: s.d.map((d) => ({ id: d, nombre: doc(d).n, dias: diasTxt(d), horas_libres: s.on ? Object.fromEntries(dias.filter((f) => atiende(d, f)).map((f) => [f, Object.keys(libres(f, s.id, d)).map((m) => h24(+m)).join(' ') || 'lleno'])) : {} })) })),
+    reglas: { confirmacion: S.regla.libera ? 'Un día antes se pide confirmar por WhatsApp. Si no responde, la hora se libera.' : 'Un día antes se envía un recordatorio.', adelanto: S.regla.monto, citas_maximas: S.regla.limite, devolucion: 'El adelanto va por Yape y se descuenta del total. Se devuelve si cancela con 24 horas o más de anticipación.' },
+    citas: misCitas().map((c) => ({ id: c.id, servicio: serv(c.s).n, doctor: doc(c.d).n, dia: c.f, hora: h24(c.m), paciente: c.n === PACIENTE ? 'quien escribe' : 'otra persona' })),
+    informacion: saber() };
+}
+async function estadoSofia() {
+  const v = vuelta;
+  try { const r = await fetch('api/sofia/estado', { cache: 'no-store' }); IA.ok = r.ok && (await r.json()).ok === true; } catch { IA.ok = false; }
+  ejemplos(); verSofia();
+  if (v === vuelta && $('linea').textContent !== 'escribiendo…') $('linea').textContent = enLinea();
+  if (IA.ok && v === vuelta && !IA.h.length) { chat.saludo = true; burbuja(`Hola, soy *Sofía*, la asistente virtual de ${nombre()}. Pregúntame por precios, doctores u horarios, o separa tu cita aquí:`, { bot: [enlace({})] }); $('punto2').hidden = true; }
+  return IA.ok;
+}
+/* ───────── Sofía dentro de la página de reservas: resuelve la duda ahí mismo y mueve la página a lo que el paciente necesita. ───────── */
+let W = { h: [], n: 0 };
+const verSofia = () => { $('bSofia').hidden = !IA.ok || R.paso === 'fin'; if (R.paso === 'fin') sofiaCierra(); };
+const enPantalla = () => ({ especialidad: R.s ? serv(R.s).n : 'todavía no elige', doctor: R.doc ? doc(R.doc).n : '', dia: R.f || '', hora: R.m != null ? h24(R.m) : '', paso: { esp: 'elige la especialidad', doc: 'elige el doctor', hora: 'elige día y hora', datos: 'revisa sus datos', pago: 'separa con adelanto', tope: 'ya tiene el máximo de citas' }[R.paso] || '' });
+function sMsj(t, yo) { W.h.push({ yo: !!yo, t }); const p = document.createElement('p'); if (yo) { p.className = 'yo'; p.textContent = t; } else p.innerHTML = negrita(t); $('sMsjs').append(p); return p; }
+const sBaja = () => $('sMsjs').scrollTo({ top: 1e6, behavior: quieto ? 'auto' : 'smooth' });
+function sBoton(t, f, k = 'ir') { const b = document.createElement('button'); b.className = k; b.textContent = t; b.onclick = f; $('sMsjs').append(b); }
+function sofiaWeb() {
+  $('sofi').hidden = false; $('paso').inert = $('abajo').inert = $('bSofia').inert = true;
+  if (!W.h.length) {
+    sMsj('Hola, soy Sofía. ¿Qué duda tienes? Te la resuelvo y seguimos con tu cita.');
+    (R.s ? ['¿Aceptan seguro?', '¿Puedo pagar con Yape?', '¿Qué debo llevar?'] : ['No sé qué especialidad elegir', '¿Aceptan seguro?', '¿Puedo pagar con Yape?']).forEach((t) => sBoton(t, () => preguntaWeb(t), 'ej'));
+  }
+  sBaja(); $('sCampo').focus({ preventScroll: true });
+}
+function sofiaCierra() { $('sofi').hidden = true; $('paso').inert = $('abajo').inert = $('bSofia').inert = false; }
+async function preguntaWeb(txt) {
+  if (!(txt = txt.trim())) return;
+  $('sMsjs').querySelectorAll('button').forEach((b) => b.remove()); sMsj(txt, true);
+  const n = ++W.n, v = vuelta, seguir = () => sBoton('Seguir con mi cita', sofiaCierra);
+  if (entiende(txt).urge) { avisaUrgencia(txt); sMsj(URGENTE); return sBaja(); }
+  const d = document.createElement('p'); d.className = 'puntos'; d.innerHTML = '<i></i><i></i><i></i>'; $('sMsjs').append(d); sBaja();
+  const r = await pideSofia(W.h, { en_pantalla: enPantalla() }); d.remove();
+  if (n !== W.n || v !== vuelta) return;
+  if (!r) { sMsj('Ahora no pude responder. Puedes intentarlo otra vez o seguir con tu cita.'); seguir(); return sBaja(); }
+  if (r.accion === 'emergencia') { avisaUrgencia(txt); sMsj(URGENTE); return sBaja(); }
+  if (r.accion === 'recepcion') aviso('Un paciente necesita a una persona', `${PACIENTE} escribió: «${txt}»`);
+  sMsj(r.texto);
+  const c = r.cita && buscar(r.cita), va = (t, x) => sBoton(t, () => { sofiaCierra(); abrirWeb(x); });
+  if (r.accion === 'cancelar' && c && viva(c)) sBoton('Cancelar mi cita', () => { chat.id = c.id; cerrarWeb(); preguntaCancelar(); });
+  else if (r.accion === 'cambiar' && c && viva(c)) va('Cambiar mi cita', { mover: c.id, s: c.s, d: serv(c.s).d.includes(r.d) ? r.d : '', f: r.f, m: r.m, fr: r.fr });
+  else if (r.accion === 'reservar' && r.s && !R.mover && (r.s !== R.s || (r.d && r.d !== R.doc) || (r.f && r.f !== R.f) || (r.m != null && r.m !== R.m))) va(`Ver horas de ${r.d ? doc(r.d).n : serv(r.s).n}`, { s: r.s, d: r.d, f: r.f, m: r.m, fr: r.fr, otro: r.otro });
+  else seguir();
+  sBaja();
+}
+$('sPie').onsubmit = (e) => { e.preventDefault(); const t = $('sCampo').value; $('sCampo').value = ''; preguntaWeb(t); };
+/* Le pregunta a Claude por medio del servidor local. Devuelve null si no pudo. */
+async function pideSofia(h, mas = {}) {
+  try {
+    const x = await fetch('api/sofia', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ mensajes: h.slice(-16), clinica: { ...clinicaParaSofia(), ...mas } }), signal: AbortSignal.timeout(45000) });
+    return x.ok ? await x.json() : null;
+  } catch { return null; }
+}
+/* Devuelve false si Claude no pudo contestar, para que respondan las reglas. */
+async function sofia(txt) {
+  const v = vuelta, n = ++IA.n, d = document.createElement('div');
+  d.className = 'msj'; d.innerHTML = '<div class="puntos"><i></i><i></i><i></i></div>'; $('chat').append(d); $('linea').textContent = 'escribiendo…'; abajoChat();
+  const r = await pideSofia(IA.h);
+  d.remove(); if (v !== vuelta || n !== IA.n) return true; /* escribió otra cosa mientras tanto: contesta ese último pedido */
+  $('linea').textContent = enLinea(); if (!r) return false;
+  const c = r.cita && buscar(r.cita);
+  if (r.accion === 'emergencia') { emergencia(txt); return true; }
+  if (r.accion === 'cancelar' && c && viva(c)) { chat.id = c.id; preguntaCancelar(); return true; }
+  const bot = [];
+  if (r.accion === 'cambiar' && c && viva(c)) { chat.id = c.id; bot.push(enlace({ mover: c.id, s: c.s, d: serv(c.s).d.includes(r.d) ? r.d : '', f: r.f, m: r.m, fr: r.fr })); }
+  if (r.accion === 'reservar') { if (r.s) chat.dijo = txt.trim(); bot.push(enlace({ s: r.s, d: r.d, f: r.f, m: r.m, fr: r.fr, otro: r.otro })); }
+  if (r.accion === 'recepcion') aviso('Un paciente necesita a una persona', `${PACIENTE} escribió: «${txt}»`);
+  if (r.accion === 'ninguna' && !misCitas().length) bot.push(enlace({}));
+  burbuja(r.texto, { bot }); return true;
+}
+const URGENTE = '*Esto puede ser una emergencia y no debe esperar una cita.*\n\nLlama ahora al *106* (SAMU) o ve a la emergencia más cercana. Ya avisé a la clínica.';
+const avisaUrgencia = (txt) => aviso('Posible emergencia', `${PACIENTE} escribió: «${txt}»`, true);
+function emergencia(txt) { avisaUrgencia(txt); return responde(URGENTE, {}, 700); }
 async function recibe(txt) {
   if (!txt.trim()) return;
   burbuja(txt, { yo: true });
   const q = entiende(txt), hola = chat.saludo ? '' : `Hola, ${PACIENTE.split(' ')[0]}. Soy la asistente virtual de *${nombre()}*.\n\n`;
   chat.saludo = true;
-  if (q.urge) { aviso('Posible emergencia', `${PACIENTE} escribió: «${txt}»`, true); return responde('*Esto puede ser una emergencia y no debe esperar una cita.*\n\nLlama ahora al *106* (SAMU) o ve a la emergencia más cercana. Ya avisé a la clínica.', {}, 700); }
+  if (q.urge) { IA.n++; return emergencia(txt); } /* la emergencia no espera a la IA */
+  /* «Quiero una cita», sin más: el botón sale al instante, sin esperar a la IA. */
+  const directo = q.cita && !q.s && !q.d && !q.f && !q.m && !q.precio && !q.cancela && !q.cambia && !/[?¿]/.test(txt) && txt.length < 50;
+  if (IA.ok && !directo && await sofia(txt)) return;
   const mia = chat.id && buscar(chat.id), activa = mia && viva(mia);
   if (activa && q.cancela) return preguntaCancelar();
   if (activa && q.cambia) return responde('Claro. Elige tu nueva hora aquí:', { bot: [enlace({ mover: mia.id, s: mia.s, f: q.f, m: q.m, fr: q.fr })] });
@@ -634,19 +748,23 @@ async function teclea(t) {
 }
 $('pie').onsubmit = (e) => { e.preventDefault(); if (tecleando) return; const t = $('campo').value; $('campo').value = ''; recibe(t); };
 function iniciarChat() {
-  vuelta++; D = {}; $('punto2').hidden = true; chat = { saludo: false, dijo: '', id: null }; $('chat').innerHTML = ''; $('linea').textContent = 'en línea'; cerrarWeb(); sello('Hoy');
-  $('ejemplos').innerHTML = T().ej.map((t) => `<button data-a="ejemplo">${esc(t)}</button>`).join(''); $('ejemplos').scrollLeft = 0;
+  vuelta++; D = {}; $('punto2').hidden = true; chat = { saludo: false, dijo: '', id: null }; IA.h = []; IA.n++; W = { h: [], n: W.n + 1 }; $('sMsjs').innerHTML = ''; $('chat').innerHTML = ''; $('linea').textContent = enLinea(); cerrarWeb(); sello('Hoy');
+  ejemplos(); estadoSofia();
 }
+const DUDAS = { general: ['¿Aceptan seguro?', '¿Qué hago antes del papanicolaou?', 'Mi hijo tiene alergia, ¿con quién lo llevo?', '¿Puedo pagar con Yape?'], dental: ['¿Aceptan seguro?', '¿Duele la limpieza?', '¿Atienden a niños de 4 años?', '¿Puedo pagar con Yape?'] };
+function ejemplos() {
+  $('probar').innerHTML = '<span>Probar con</span>' + [['cumplido', 'quien cumple'], ['nuevo', 'alguien nuevo'], ['fallo', 'quien ya faltó']].map(([k, t]) => `<button data-a="quien" data-x="${k}" aria-pressed="${k === S.quien}">${t}</button>`).join('');
+  $('ejemplos').innerHTML = (IA.ok ? [T().ej[0], ...DUDAS[S.tipo], ...T().ej.slice(1)] : T().ej).map((t) => `<button data-a="ejemplo">${esc(t)}</button>`).join(''); $('ejemplos').scrollLeft = 0; }
 
 /* ───────── Página de reservas ───────── */
 let R = {};
 function abrirWeb({ s, d, f, m, fr, mover, otro } = {}) {
   R = { s: s && serv(s)?.on ? s : null, doc: null, pd: d, f: null, m: null, fr, mover, pf: f, pm: m, otro: otro || s === 'ped', n: '', nota: '', paso: '' };
-  if (mover) { const c = buscar(mover); R.n = c.n; R.pd = c.d; }
+  if (mover) { const c = buscar(mover); R.n = c.n; R.pd = d || c.d; }
   R.paso = 'esp'; if (!mover && misCitas().length >= S.regla.limite) R.paso = 'tope'; else if (R.s) trasServicio();
   $('tel').classList.add('abierta'); $('web').inert = false; $('wa').inert = true; pintaPaso();
 }
-function cerrarWeb() { $('tel').classList.remove('abierta'); $('web').inert = true; $('wa').inert = false; }
+function cerrarWeb() { sofiaCierra(); $('tel').classList.remove('abierta'); $('web').inert = true; $('wa').inert = false; }
 /* Con el servicio elegido: si hay varios doctores, primero se elige a quién. */
 function trasServicio() {
   const s = serv(R.s);
@@ -676,10 +794,10 @@ function pintaPaso(arriba = true) {
   if (R.paso === 'pago') {
     P.innerHTML = `<h1>Separa tu hora con S/ ${S.regla.monto}</h1><div class="resumen">${cara(R.d)}<div><strong>${h12(R.m)}</strong><span>${largo(R.f)}</span><span><b>${esc(doc(R.d).n)}</b></span></div></div>
      <div class="yape"><small>Yapea a este número (de ejemplo)</small><strong>555 010 200</strong><span>${esc(nombre())}</span></div>
-     <ul class="trato"><li>Se descuenta del total de S/ ${s.p}.</li><li>Si cancelas con 24 horas de anticipación, te lo devolvemos.</li><li>${s.ad ? 'Lo pedimos en este servicio porque ocupa más tiempo del doctor.' : 'Lo pedimos porque no pudiste venir a tus últimas citas.'}</li></ul><button class="link" data-a="rADatos">Volver</button>`;
+     <ul class="trato"><li>Se descuenta del total de S/ ${s.p}.</li><li>Si cancelas con 24 horas de anticipación, te lo devolvemos.</li><li>Si no vienes o avisas tarde, no se devuelve.</li><li>${{ serv: 'Lo pedimos en este servicio porque ocupa más tiempo del doctor.', faltas: 'Lo pedimos porque no pudiste venir a tus últimas citas.', nuevo: 'Lo pedimos solo en tu primera cita. Después ya no hace falta.' }[motivo(R.s)]}</li></ul><button class="link" data-a="rADatos">Volver</button>`;
     A.innerHTML = '<button class="gran" data-a="rConfirma">Ya hice el Yape</button>';
   }
-  if (R.paso === 'doc') P.innerHTML = `<h1>¿Con quién quieres atenderte?</h1><p class="sub">${esc(s.n)}</p><div class="docs">${s.d.map((d) => { const p = proxima(R.s, d, R.pf, R.fr) || proxima(R.s, d); return `<button data-a="rDoc" data-x="${d}" ${p ? '' : 'disabled'}><span class="marco">${cara(d)}${YA_ATENDIO.includes(d) && !R.otro ? '<em>Ya te atendió</em>' : ''}</span><b>${esc(doc(d).n)}</b><small>${diasTxt(d)}</small><strong>${p ? `Libre ${corto(p.f)}<br>${h12(p.m)}` : 'Sin horas libres'}</strong></button>`; }).join('')}</div>
+  if (R.paso === 'doc') P.innerHTML = `<h1>¿Con quién quieres atenderte?</h1><p class="sub">${esc(s.n)}</p><div class="docs">${s.d.map((d) => { const p = proxima(R.s, d, R.pf, R.fr) || proxima(R.s, d); return `<button data-a="rDoc" data-x="${d}" ${p ? '' : 'disabled'}><span class="marco">${cara(d)}${S.quien !== 'nuevo' && YA_ATENDIO.includes(d) && !R.otro ? '<em>Ya te atendió</em>' : ''}</span><b>${esc(doc(d).n)}</b><small>${diasTxt(d)}</small><strong>${p ? `Libre ${corto(p.f)}<br>${h12(p.m)}` : 'Sin horas libres'}</strong></button>`; }).join('')}</div>
      <button class="sinpref" data-a="rDoc" data-x=""><b>No tengo preferencia</b><small>Quiero la hora que más me acomode</small></button><button class="link" data-a="rVolver">Cambiar especialidad</button>`;
   if (R.paso === 'hora') {
     const l = R.f ? libres(R.f, R.s, R.doc, R.mover) : {}, hs = Object.keys(l).map(Number);
@@ -696,13 +814,13 @@ function pintaPaso(arriba = true) {
     P.innerHTML = `<h1>Revisa tu cita</h1><div class="resumen">${cara(R.d)}<div><strong>${h12(R.m)}</strong><span>${largo(R.f)}</span><span><b>${esc(doc(R.d).n)}</b></span><span>${esc(s.n)}</span><span>S/ ${s.p}, se paga en la clínica</span></div></div>
      <button class="link" data-a="rAtras">Cambiar día u hora</button>
      <h2>¿Quién se atiende?</h2><div class="doc" style="margin-top:0"><button class="op" data-a="rOtro" data-x="" aria-pressed="${!R.otro}">Yo, ${PACIENTE}</button><button class="op" data-a="rOtro" data-x="1" aria-pressed="${R.otro}">Otra persona</button></div>
-     ${misFaltas() && !pideAdelanto(R.s) ? '<p class="nota">La vez pasada no pudiste venir. Un día antes te pediremos confirmar; si no respondes, la hora se libera.</p>' : ''}${R.otro ? `<label for="rNombre">Nombre y apellido del paciente</label><input class="in" id="rNombre" autocomplete="off" maxlength="60" value="${esc(R.n)}">` : ''}${R.otro || !S.dni[PACIENTE] ? `<label for="rDni">DNI ${R.otro ? 'del paciente' : ''} <small>Solo la primera vez</small></label><input class="in" id="rDni" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="8 números" value="${esc(R.dni || '')}">` : ''}<p class="err" id="rErr" role="alert"></p>`;
+     ${(misFaltas() || S.regla.libera) && !pideAdelanto(R.s) ? `<p class="nota">${misFaltas() ? 'La vez pasada no pudiste venir. ' : ''}Un día antes te pediremos confirmar por WhatsApp. Si no respondes, la hora se libera.</p>` : ''}${R.otro ? `<label for="rNombre">Nombre y apellido del paciente</label><input class="in" id="rNombre" autocomplete="off" maxlength="60" value="${esc(R.n)}">` : ''}${R.otro || !S.dni[PACIENTE] ? `<label for="rDni">DNI ${R.otro ? 'del paciente' : ''} <small>Solo la primera vez</small></label><input class="in" id="rDni" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="8 números" value="${esc(R.dni || '')}">` : ''}<p class="err" id="rErr" role="alert"></p>`;
     if ($('rDni')) $('rDni').oninput = (e) => { R.dni = e.target.value.trim(); $('rErr').textContent = ''; };
     A.innerHTML = '<button class="gran" data-a="rListo">' + (pideAdelanto(R.s) ? 'Seguir' : 'Confirmar mi cita') + '</button>';
     if (R.otro) $('rNombre').oninput = (e) => { R.n = e.target.value; $('rErr').textContent = ''; };
   }
   if (R.paso === 'fin') P.innerHTML = `<div class="fin" role="status"><div class="sello">${cara(R.d || R.doc)}<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><path d="M29 52l15 15 28-32"/></svg></div><h1>${R.mover ? 'Cita cambiada' : 'Cita separada'}</h1><p>${largo(R.f)}, ${h12(R.m)}<br>${esc(doc(R.d).n)}</p></div>`;
-  P.scrollTop = arriba ? 0 : y; const D = P.querySelector('.dias');
+  verSofia(); P.scrollTop = arriba ? 0 : y; const D = P.querySelector('.dias');
   if (D) { if (!arriba && x != null) D.scrollLeft = x; else { const b = D.querySelector('[aria-pressed=true]'); if (b) D.scrollLeft = b.offsetLeft - D.offsetLeft - 90; } }
 }
 function revisaDatos() {
@@ -774,7 +892,7 @@ function columna(f, d, amplia) {
 const estado = (c) => (c.sin && c.e === 'pendiente' ? 'No responde' : c.e === 'llego' && c.at ? { sala: 'En sala', dentro: 'En consulta', listo: 'Se atendió' }[c.at] : ESTADO[c.e]);
 const espera1 = (c) => viva(c) || (c.e === 'llego' && c.at === 'sala');
 const retraso = (d, f) => Math.max(0, ...todas(f).filter((c) => c.d === d && c.tar && espera1(c)).map((c) => c.tar));
-const ojo = (c) => (c.sin && c.e === 'pendiente') || c.e === 'avisado' || (c.ad?.e === 'revisar' && viva(c));
+const ojo = (c) => (c.sin && c.e === 'pendiente') || c.e === 'avisado' || (['revisar', 'noLlego'].includes(c.ad?.e) && viva(c));
 const candado = (d, f) => bloqueado(d, f) ? `<button class="cand si" data-a="gDesbloq" data-x="${d}|${f}">Desbloquear</button>` : `<button class="cand" data-a="gBloq" data-x="${d}|${f}">Bloquear día</button>`;
 const cuenta = (c) => `${c.citas} ${c.citas === 1 ? 'cita' : 'citas'}, ${c.huecos} ${c.huecos === 1 ? 'libre' : 'libres'}`;
 function agenda() {
@@ -806,17 +924,17 @@ function lado() {
   if (G.modo === 'bloquear') return avisoBloqueo();
   const c = G.sel && buscar(G.sel);
   if (!c) return '';
-  const activa = viva(c), nf = faltas(c), quiere = c.e === 'cancelada' || c.e === 'falto' ? quienQuiere(c) : [];
+  const activa = viva(c), quiere = c.e === 'cancelada' || c.e === 'falto' ? quienQuiere(c) : [];
   return `<aside id="lado" class="panelsec"><button class="link" data-a="gCerrar">Volver a la agenda</button><h2>${esc(c.n)}</h2><p style="margin-top:8px"><span class="est ${c.e}${ojo(c) ? ' ojo' : ''}">${estado(c)}</span>${c.rec ? ' <span class="est confirmada">Hora recuperada</span>' : ''}</p>
-   ${c.sin && c.e === 'pendiente' ? `<p class="nota">No respondió el recordatorio. Llama al ${esc(c.tel)} o libera la hora.</p>` : ''}${c.e === 'avisado' ? '<p class="nota">Ya se le avisó que debe elegir otra hora. Aún no responde.</p>' : ''}
+   ${c.sin && c.e === 'pendiente' ? `<p class="nota">${S.regla.libera ? 'No respondió el recordatorio. Su hora se libera a las 6:00 p. m.' : 'No respondió el recordatorio.'} Llama al ${esc(c.tel)} o libera la hora.</p>` : ''}${c.e === 'avisado' ? '<p class="nota">Ya se le avisó que debe elegir otra hora. Aún no responde.</p>' : ''}
    ${c.e === 'cancelada' ? `<div class="ofre"><b>${quiere.length ? 'Esta hora quedó libre' : 'Cita cancelada'}</b>${quiere.length ? `<small>Ofrécela a la lista de espera de ${esc(serv(c.s).n)}</small>${quiere.slice(0, 3).map((p) => `<button class="gran" data-a="gOfrece" data-x="${p.id}|${c.id}">Ofrecer a ${esc(p.n)}</button>`).join('')}` : '<small>No hay nadie en espera para esta hora.</small>'}</div>` : ''}
    ${c.dijo ? `<div class="dijo"><small>Escribió por WhatsApp</small>${esc(c.dijo)}</div>` : ''}
-   <dl><dt>Cuándo</dt><dd>${largo(c.f)}, ${h12(c.m)}</dd>${c.tar && espera1(c) ? `<dt>Hora con el retraso</dt><dd>${h12(c.m + c.tar)}</dd>` : ''}<dt>Servicio</dt><dd>${esc(serv(c.s).n)}, S/ ${serv(c.s).p}</dd><dt>Atiende</dt><dd class="at">${cara(c.d)}${esc(doc(c.d).n)}</dd><dt>Teléfono</dt><dd>${esc(c.tel || 'Sin teléfono')}</dd>${S.dni[c.n] ? `<dt>DNI</dt><dd>${esc(S.dni[c.n])}</dd>` : ''}<dt>Historial</dt><dd>${nf ? `<b class="rojo">${nf} ${nf === 1 ? 'falta' : 'faltas'}</b>` : 'Sin faltas'}</dd>${c.ad ? `<dt>Adelanto de S/ ${c.ad.m}</dt><dd>${ADEL[c.ad.e]}</dd>` : ''}<dt>Llegó por</dt><dd>${c.wa ? 'WhatsApp' : 'Recepción'}</dd></dl>
-   <div class="acc">${activa && c.ad?.e === 'revisar' && G.modo === 'ver' ? `<button class="gran" data-a="gPago" data-x="${c.id}">Sí me llegó el Yape</button>` : ''}${activa ? (G.modo === 'cancelar' ? '<p>¿Seguro? La hora quedará libre.</p><button class="sec rojo" data-a="gEstado" data-x="cancelada">Sí, cancelar la cita</button><button class="sec" data-a="gModo" data-x="ver">No, volver</button>'
+   <dl><dt>Cuándo</dt><dd>${largo(c.f)}, ${h12(c.m)}</dd>${c.tar && espera1(c) ? `<dt>Hora con el retraso</dt><dd>${h12(c.m + c.tar)}</dd>` : ''}<dt>Servicio</dt><dd>${esc(serv(c.s).n)}, S/ ${serv(c.s).p}</dd><dt>Atiende</dt><dd class="at">${cara(c.d)}${esc(doc(c.d).n)}</dd><dt>Teléfono</dt><dd>${esc(c.tel || 'Sin teléfono')}</dd>${S.dni[c.n] ? `<dt>DNI</dt><dd>${esc(S.dni[c.n])}</dd>` : ''}<dt>Historial</dt><dd>${historial(c)}</dd>${c.ad ? `<dt>Adelanto de S/ ${c.ad.m}</dt><dd>${ADEL[c.ad.e]}</dd>` : ''}<dt>Llegó por</dt><dd>${c.wa ? 'WhatsApp' : 'Recepción'}</dd></dl>
+   <div class="acc">${activa && c.ad?.e === 'revisar' && G.modo === 'ver' ? `<button class="gran" data-a="gPago" data-x="${c.id}">Sí me llegó el Yape</button><button class="sec" data-a="gNoLlego" data-x="${c.id}">No me llegó</button>` : ''}${activa ? (G.modo === 'cancelar' ? '<p>¿Seguro? La hora quedará libre.</p><button class="sec rojo" data-a="gEstado" data-x="cancelada">Sí, cancelar la cita</button><button class="sec" data-a="gModo" data-x="ver">No, volver</button>'
     : `<button class="${c.ad?.e === 'revisar' ? 'sec' : 'gran'}" data-a="gEstado" data-x="llego">Ya llegó</button><button class="sec" data-a="gEstado" data-x="falto">No vino</button><button class="sec" data-a="gMover">Cambiar hora</button><button class="sec rojo" data-a="gModo" data-x="cancelar">${c.sin && c.e === 'pendiente' ? 'Liberar la hora' : 'Cancelar cita'}</button>`)
     : c.e === 'cancelada' ? '' : '<button class="sec" data-a="gEstado" data-x="confirmada">Deshacer</button>'}</div></aside>`;
 }
-const ADEL = { revisar: 'Dice que pagó. Falta verificar', pagado: 'Recibido', devolver: 'Por devolver', devuelto: 'Devuelto', retenido: 'No se devuelve (avisó tarde)' };
+const ADEL = { revisar: 'Dice que pagó. Falta verificar', noLlego: 'No llegó. Se le avisó', pagado: 'Recibido', devolver: 'Por devolver', devuelto: 'Devuelto', retenido: 'No se devuelve (avisó tarde)' };
 /* Bloquear el día de un doctor y avisar a sus pacientes. */
 const delDia = (d, f) => todas(f).filter((c) => c.d === d && (c.e === 'pendiente' || c.e === 'confirmada') && (f > hoy() || c.m > ahora()));
 function avisoBloqueo() {
@@ -839,14 +957,15 @@ function bloquear() {
   }, 3200);
 }
 /* Lo que recepción debe atender, en los próximos días. */
-const porResolver = () => abiertos(8).flatMap((f) => todas(f)).filter(ojo).concat(S.citas.filter((c) => c.t === S.tipo && c.ad?.e === 'devolver'));
+const porResolver = () => abiertos(18).flatMap((f) => todas(f)).filter(ojo).concat(S.citas.filter((c) => c.t === S.tipo && c.ad?.e === 'devolver'));
 function pendientes() {
   const p = porResolver(), fila = (c, b) => `<div class="pen"><div class="cuando">${corto(c.f)}<small>${h12(c.m)}</small></div><div><b>${esc(c.n)}</b><small>${c.tel ? `<span class="tel">${esc(c.tel)}</span>, ` : ''}${esc(serv(c.s).n)} con ${esc(doc(c.d).n)}</small></div><div class="bts">${b}<button class="sec" data-a="gVer" data-x="${c.id}">Ver</button></div></div>`;
   const bloque = (t, x, a, f) => a.length ? `<h2>${t} <span>${a.length}</span></h2><p>${x}</p>${a.map(f).join('')}` : '';
   const le = listaEspera();
   const n = p.length, porServ = servicios().map((s) => [s, le.filter((x) => x.s === s.id)]).filter(([, x]) => x.length);
   return `<section id="otra"><h1>${n ? `${n} ${n === 1 ? 'cita necesita' : 'citas necesitan'} una llamada o una decisión` : 'No queda nada por resolver'}</h1><div class="mitad"><div>${n ? '' : '<p>Aquí aparecen los que no confirman, los adelantos por revisar y las citas por mover.</p>'}
-   ${bloque('Adelantos por verificar', 'Revisa en tu Yape antes de aceptar.', p.filter((c) => c.ad?.e === 'revisar' && viva(c)), (c) => fila(c, `<button class="gran" data-a="gPago" data-x="${c.id}">Sí me llegó</button>`))}
+   ${bloque('Adelantos por verificar', 'Revisa en tu Yape antes de aceptar.', p.filter((c) => c.ad?.e === 'revisar' && viva(c)), (c) => fila(c, `<button class="gran" data-a="gPago" data-x="${c.id}">Sí me llegó</button><button class="sec" data-a="gNoLlego" data-x="${c.id}">No me llegó</button>`))}
+   ${bloque('El adelanto no llegó', 'Ya se le avisó. Si no lo envía, libera la hora.', p.filter((c) => c.ad?.e === 'noLlego' && viva(c)), (c) => fila(c, `<button class="gran" data-a="gLibera" data-x="${c.id}">Liberar hora</button><button class="sec" data-a="gPago" data-x="${c.id}">Ya llegó</button>`))}
    ${bloque('Adelantos por devolver', 'Confirma que te llegó el Yape y devuélvelo.', p.filter((c) => c.ad?.e === 'devolver'), (c) => fila(c, `<button class="gran" data-a="gDevol" data-x="${c.id}">Ya lo devolví</button>`))}
    ${bloque('No respondieron el recordatorio', 'Llámalos o libera la hora para otro paciente.', p.filter((c) => c.sin && c.e === 'pendiente'), (c) => fila(c, `<button class="gran" data-a="gLibera" data-x="${c.id}">Liberar hora</button>`))}
    ${bloque('Deben elegir otra hora', 'Su doctor no podrá atender ese día.', p.filter((c) => c.e === 'avisado'), (c) => fila(c, `<button class="gran" data-a="gReprog" data-x="${c.id}">Elegir hora</button>`))}
@@ -901,12 +1020,12 @@ function soluciones(r) {
 function resultados() {
   const r = medir(), n = (x) => x.toLocaleString('es-PE'), cada = r.f ? Math.round(r.n / r.f) : 0;
   const llamar = sinCita(r).slice(0, 5);
-  return `<section id="otra"><h1 class="dicho">${r.f ? `<em>${n(r.f)} pacientes</em> sacaron cita y no vinieron` : 'Nadie faltó en 30 días'}</h1><p>${r.f ? `En 30 días, ${cada > 1 ? `1 de cada ${cada}` : 'casi todos'}. Son <b>S/ ${n(r.perdido)}</b> que no se cobraron. ` : ''}Las citas canceladas a tiempo no cuentan aquí.</p>
+  return `<section id="otra"><h1 class="dicho">${r.f ? `<em>${n(r.f)} pacientes</em> sacaron cita y no vinieron` : 'Nadie faltó en 30 días'}</h1><p>${r.f ? `En 30 días, ${cada > 1 ? `1 de cada ${cada}` : 'casi todos'}. Son <b>S/ ${n(r.perdido)}</b> que no se cobraron. ` : ''}Las citas canceladas a tiempo no cuentan aquí.</p>${r.rec ? `<p class="salvo">Otras <b>${r.rec} horas</b> se liberaron a tiempo y las tomó alguien de la lista de espera: <b>S/ ${n(r.ganado)}</b> que no se perdieron.</p>` : ''}
    ${soluciones(r)}
    <div class="mitad"><div><h2>Qué días faltaron</h2>${almanaque(r)}<p class="pista">${EQUIS} Una cita perdida. Toca un día para ver quién fue.</p>${r.hora ? `<p style="margin-top:14px">La hora que más falla es <b>${h12(r.hora.k * 60).replace(':00', '')}</b> Faltaron ${r.hora.f} de ${r.hora.n}. Confirma esas citas primero.</p>` : ''}</div>
    <div>${llamar.length ? `<h2>Llámalos y dales otra hora</h2><p>Los últimos que faltaron y siguen sin cita.</p>${llamar.map((c) => `<div class="pen"><div><b>${esc(c.n)}</b><small><span class="tel">${esc(c.tel)}</span>, faltó ${c.f === hoy() ? 'hoy' : 'el ' + fmt(c.f, { weekday: 'long', day: 'numeric' }).replace(',', '')}</small></div><div class="bts"><button class="sec" data-a="gOtraHora" data-x="${c.id}">Dar hora</button></div></div>`).join('')}` : ''}
    <h2>Por doctor</h2><table class="lib"><thead><tr><th>Doctor</th><th>Faltaron</th><th>Se perdió</th></tr></thead><tbody>${r.docs.map((x) => `<tr><td><div>${cara(x.d.id)}${esc(x.d.n)}</div></td><td>${x.f} de ${x.n}</td><td>S/ ${n(x.s)}</td></tr>`).join('')}</tbody></table>
-   ${r.rec ? `<p style="margin-top:14px">La lista de espera ya llenó ${r.rec} horas canceladas: <b>S/ ${n(r.ganado)}</b>.</p>` : ''}<p class="pista">Datos de ejemplo.</p></div></div></section>`;
+   <p class="pista">Datos de ejemplo.</p></div></div></section>`;
 }
 function editor() {
   const e = G.ed, l = e.f ? libres(e.f, e.s, e.d, e.id) : {}, dias = abiertos(18).filter((f) => hayLibres(f, e.s, e.d, e.id));
@@ -935,8 +1054,9 @@ function ajustes() {
   return `<section id="ajustes"><h1>Ajustes</h1><div class="dos"><div><label for="aN">Nombre de la clínica</label><input class="in" id="aN" maxlength="32" autocomplete="off" value="${esc(S.nombre)}" placeholder="${esc(T().nombre)}"></div>
    <div><label for="aT">Tipo de clínica</label><select class="in" id="aT">${Object.entries(TIPOS).map(([k, t]) => `<option value="${k}" ${k === S.tipo ? 'selected' : ''}>${t.txt}</option>`).join('')}</select></div></div>
    <label>Color</label><div class="cols">${Object.entries(COLORES).map(([k, v]) => `<button data-a="aColor" data-x="${k}" aria-label="${k}" aria-pressed="${k === S.color}" style="background:${v[0]}"></button>`).join('')}</div>
+   ${IA.ok ? `<label for="aSab" style="margin-top:26px">Lo que Sofía puede responder</label><textarea class="in" id="aSab" maxlength="4000" rows="9">${esc(saber())}</textarea><p class="nota" style="margin-top:8px">Si algo no está aquí ni en los precios y horarios, Sofía avisa a recepción.</p>` : ''}
    <label style="margin:26px 0 10px">Doctores</label>${equipo().map((d) => `<div class="dr"><label class="ft">${cara(d.id)}<span>Cambiar foto</span><input type="file" accept="image/*" data-ft="${d.id}" id="aF-${d.id}" aria-label="Cambiar la foto de ${esc(d.n)}"></label><div><input class="in" id="aD-${d.id}" data-dn="${d.id}" maxlength="40" autocomplete="off" value="${esc(d.n)}" aria-label="Nombre del doctor"><div class="ds" role="group" aria-label="Días que atiende ${esc(d.n)}">${[1, 2, 3, 4, 5, 6].map((i) => `<button class="op" data-a="aDia" data-x="${d.id}|${i}" aria-pressed="${d.dias.includes(i)}" aria-label="${DIAS[i]}">${DIAS[i].slice(0, 3)}</button>`).join('')}</div></div></div>`).join('')}
-   <label style="margin:26px 0 4px">Protección contra faltas</label><div class="tres"><label for="aLim">Citas activas por número<select class="in" id="aLim">${[1, 2, 3, 4].map((n) => `<option ${n === S.regla.limite ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label for="aDes">Pedir adelanto desde<select class="in" id="aDes">${[[1, '1 falta'], [2, '2 faltas'], [3, '3 faltas'], [0, 'Nunca']].map(([n, x]) => `<option value="${n}" ${n === S.regla.desde ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label for="aMon">Adelanto en soles<input class="in" id="aMon" inputmode="numeric" maxlength="3" value="${S.regla.monto}"></label></div><div class="sv" style="grid-template-columns:minmax(0,1fr) 58px;margin-top:12px"><span style="grid-column:auto"><b>Liberar la hora si no confirma</b><small>Se ofrece sola a la lista de espera</small></span><button class="sw" role="switch" aria-checked="${!!S.regla.libera}" aria-label="Liberar la hora si no confirma" data-a="gLiberaSola"></button></div>
+   <label style="margin:26px 0 4px">Protección contra faltas</label><div class="tres"><label for="aLim">Citas activas por número<select class="in" id="aLim">${[1, 2, 3, 4].map((n) => `<option ${n === S.regla.limite ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label for="aDes">Pedir adelanto desde<select class="in" id="aDes">${[[1, '1 falta'], [2, '2 faltas'], [3, '3 faltas'], [0, 'Nunca']].map(([n, x]) => `<option value="${n}" ${n === S.regla.desde ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label for="aMon">Adelanto en soles<input class="in" id="aMon" inputmode="numeric" maxlength="3" value="${S.regla.monto}"></label></div><label for="aCaro" class="caro"><span><b>Adelanto a pacientes nuevos</b><small>Quien ya vino y cumplió no lo paga</small></span><select class="in" id="aCaro">${[[1, 'En toda cita'], [60, 'Desde S/ 60'], [80, 'Desde S/ 80'], [100, 'Desde S/ 100'], [0, 'Nunca']].map(([n, x]) => `<option value="${n}" ${n === S.regla.caro ? 'selected' : ''}>${x}</option>`).join('')}</select></label><div class="sv" style="grid-template-columns:minmax(0,1fr) 58px;margin-top:12px"><span style="grid-column:auto"><b>Liberar la hora si no confirma</b><small>Se ofrece sola a la lista de espera</small></span><button class="sw" role="switch" aria-checked="${!!S.regla.libera}" aria-label="Liberar la hora si no confirma" data-a="gLiberaSola"></button></div>
    <label style="margin:26px 0 10px">Servicios que se pueden reservar</label>${servicios().map((s) => `<div class="sv"><span><b>${esc(s.n)}</b><small>${esc(s.d.map((d) => doc(d).n).join(' y '))}</small></span><label class="pre">S/<input class="in" id="aP-${s.id}" data-p="${s.id}" inputmode="numeric" maxlength="4" value="${s.p}" aria-label="Precio de ${esc(s.n)}"></label><button class="op ade" data-a="aAd" data-x="${s.id}" aria-pressed="${s.ad}" aria-label="Pedir adelanto en ${esc(s.n)}">Adelanto</button><button class="sw" role="switch" aria-checked="${s.on}" aria-label="${esc(s.n)}" data-a="aOn" data-x="${s.id}"></button></div>`).join('')}</section>`;
 }
 function enlazar() {
@@ -947,8 +1067,10 @@ function enlazar() {
   on('eD', 'onchange', (e) => { G.ed.d = e.target.value; ajustaEd(); });
   on('eF', 'onchange', (e) => { G.ed.f = e.target.value; G.ed.m = null; pintaPanel(); });
   on('aN', 'oninput', (e) => { S.nombre = e.target.value; guardar(); marca(); });
+  on('aSab', 'oninput', (e) => { S.saber = { ...S.saber, [S.tipo]: e.target.value }; guardar(); });
   on('aLim', 'onchange', (e) => { S.regla = { ...S.regla, limite: +e.target.value }; guardar(); });
   on('aDes', 'onchange', (e) => { S.regla = { ...S.regla, desde: +e.target.value }; guardar(); });
+  on('aCaro', 'onchange', (e) => { S.regla = { ...S.regla, caro: +e.target.value }; guardar(); });
   on('aMon', 'oninput', (e) => { const n = +(e.target.value = e.target.value.replace(/\D/g, '')); if (n) { S.regla = { ...S.regla, monto: n }; guardar(); } });
   on('aT', 'onchange', (e) => { S.tipo = e.target.value; G.doc = null; G.filtro = ''; G.sel = null; guardar(); marca(); iniciarChat(); pintaPanel(); });
   document.querySelectorAll('[data-dn]').forEach((i) => (i.oninput = () => { S.doc[i.dataset.dn] = { ...S.doc[i.dataset.dn], n: i.value }; guardar(); }));
@@ -1057,8 +1179,8 @@ function vista(v) {
   if (panelVisto()) { pintaPanel(); document.querySelector('.cita.nueva')?.scrollIntoView({ block: 'center', inline: 'center' }); if (!G.nueva && $('lista')?.scrollTop === 0) alDia(); olvida(); }
 }
 const H = {
-  vista: (x) => vista(x), ejemplo: (_, b) => teclea(b.textContent), cerrarWeb: () => { if (R.paso !== 'fin') cerrarWeb(); },
-  reiniciar: () => { const { tipo, nombre: n, color, serv: sv, doc: dc, regla: rg } = S; S = { ...nuevo(), tipo, nombre: n, color, serv: sv, doc: dc, regla: rg }; guardar(); G = { ...G, tab: 'agenda', doc: null, f: primerDia(), filtro: '', sel: null, nueva: null, modo: 'ver' }; $('toast').hidden = true; $('punto').hidden = true; iniciarChat(); pintaPanel(); $('lista').scrollTop = 0; alDia(); },
+  vista: (x) => vista(x), ejemplo: (_, b) => teclea(b.textContent), sofiaWeb, sofiaCierra, cerrarWeb: () => { if (R.paso !== 'fin') cerrarWeb(); },
+  reiniciar: () => { const { tipo, nombre: n, color, serv: sv, doc: dc, regla: rg, saber, quien } = S; S = { ...nuevo(), tipo, nombre: n, color, serv: sv, doc: dc, regla: rg, saber, quien }; guardar(); G = { ...G, tab: 'agenda', doc: null, f: primerDia(), filtro: '', sel: null, nueva: null, modo: 'ver' }; $('toast').hidden = true; $('punto').hidden = true; iniciarChat(); pintaPanel(); $('lista').scrollTop = 0; alDia(); },
   grabar: () => document.body.classList.add('grabar'), salirGrabar: () => document.body.classList.remove('grabar'),
   rEsp: (x) => { R.s = x; R.otro = R.otro || x === 'ped'; trasServicio(); pintaPaso(); }, rVolver: () => { R.paso = 'esp'; pintaPaso(); },
   rDoc: (x) => { R.doc = x; R.paso = 'hora'; prepararHora(); pintaPaso(); }, rOtroDoc: () => { R.paso = 'doc'; pintaPaso(); },
@@ -1087,6 +1209,14 @@ const H = {
   gOfrece: (x) => ofrecer(...x.split('|')), gVer: (x) => verCita(buscar(x)), gReprog: (x) => { const c = buscar(x); verCita(c); G.sel = x; abrirEditor(c); },
   gLibera: (x) => { G.sel = x; H.gEstado('cancelada'); verCita(buscar(x)); G.sel = x; pintaPanel(); }, gQuita: (x) => { S.fuera.push(x); guardar(); pintaPanel(); },
   gPago: (x) => { const c = buscar(x); editar(x, { ad: { ...c.ad, e: 'pagado' } }); pintaPanel(); aviso('Adelanto recibido', `${c.n}, S/ ${c.ad.m}`); if (c.tel === TEL) responde(`La clínica recibió tu adelanto de *S/ ${c.ad.m}*. Se descontará del total.`, {}, 800); },
+  gNoLlego: (x) => {
+    const c = buscar(x); editar(x, { ad: { ...c.ad, e: 'noLlego' } }); pintaPanel(); aviso('Se avisó al paciente', `${c.n}: el adelanto no llegó`); if (c.tel !== TEL) return; quitaPildora();
+    responde(`No encontramos tu Yape de *S/ ${c.ad.m}*. Te guardamos la hora 30 minutos más. Revisa el pago y avísanos por aquí.`, { bot: [
+      { t: 'Ya lo envié', f: () => { burbuja('Ya lo envié', { yo: true }); if (!vigente(x)) return; if (buscar(x).ad.e === 'noLlego') editar(x, { ad: { ...c.ad, e: 'revisar' } }); pintaPanel(); aviso('Dice que ya pagó', `${c.n}. Revísalo en tu Yape`); responde('Gracias. Lo revisamos y te confirmamos por aquí.', {}, 700); } },
+      { t: 'Cancelar cita', f: () => vigente(x) && preguntaCancelar() }] }, 800);
+    pildora('Ver qué pasa si no paga', () => { const y = buscar(x); if (!viva(y) || y.ad.e !== 'noLlego') return; sello('30 minutos después'); cancela(x); aviso('Hora liberada', `${y.n} no pagó el adelanto`); verCita(y); responde('Como no llegó el adelanto, liberamos la hora. Puedes elegir otra aquí:', { bot: [enlace({ s: y.s })] }, 800); });
+  },
+  quien: (x) => { S.quien = x; H.reiniciar(); },
   gDevol: (x) => { const c = buscar(x); editar(x, { ad: { ...c.ad, e: 'devuelto' } }); pintaPanel(); if (c.tel === TEL) responde(`La clínica te devolvió tu adelanto de *S/ ${c.ad.m}*.`, {}, 800); },
   aAd: (x) => { S.serv[x] = { ...S.serv[x], ad: !serv(x).ad }; guardar(); pintaPanel(); },
   eHora: (x) => { G.ed.m = +x; G.ed.err = ''; pintaPanel(); }, eGuarda: guardaEditor,
@@ -1094,7 +1224,7 @@ const H = {
   aColor: (x) => { S.color = x; guardar(); marca(); pintaPanel(); }, aOn: (x) => { S.serv[x] = { ...S.serv[x], on: !serv(x).on }; guardar(); pintaPanel(); },
 };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) { const y = $('lado')?.scrollTop; H[b.dataset.a](b.dataset.x, b); if (b.dataset.a === 'eHora' && $('lado')) $('lado').scrollTop = y; } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (document.body.classList.contains('grabar')) H.salirGrabar(); else if (D.hoja) H.mHoja(); else if ($('tel').classList.contains('abierta')) H.cerrarWeb(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (document.body.classList.contains('grabar')) H.salirGrabar(); else if (D.hoja) H.mHoja(); else if (!$('sofi').hidden) sofiaCierra(); else if ($('tel').classList.contains('abierta')) H.cerrarWeb(); } });
 /* Dos ventanas abiertas a la vez (paciente y clínica) se mantienen iguales. */
 addEventListener('storage', (e) => { if (e.key !== LLAVE) return; refrescaDoc(); const antes = new Set(S.citas.map((c) => c.id)); leer(); marca(); const n = S.citas.find((c) => !antes.has(c.id)); if (n) { if (n.wa) aviso('Nueva cita por WhatsApp', `${n.n}, ${serv(n.s)?.n || ''}, ${corto(n.f)} ${h12(n.m)}`); verCita(n); } else if (G.modo !== 'editar') pintaPanel(); });
 let eraAmplio = amplio();
